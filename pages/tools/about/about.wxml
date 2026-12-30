@@ -1,0 +1,23 @@
+<view class="page">
+
+  <view class="card about-hero">
+    <image class="about-logo" src="{{logo}}" mode="aspectFit"></image>
+    <view class="about-name">{{name}}</view>
+    <view class="about-version">版本 {{version}}</view>
+    <view class="about-slogan">{{slogan}}</view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">内置工具</view>
+    <view class="feat" wx:for="{{features}}" wx:key="name">
+      <view class="feat-name">{{item.name}}</view>
+      <view class="feat-desc">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">隐私说明</view>
+    <view class="about-privacy">不读取手机号、不访问通讯录；粘贴的链接与使用记录仅保存在本机，不上传服务器。</view>
+  </view>
+
+</view>

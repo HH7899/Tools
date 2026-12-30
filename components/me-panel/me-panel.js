@@ -41,13 +41,8 @@ Component({
     },
 
     showAbout() {
-      wx.showModal({
-        title: '关于工具收集箱',
-        content:
-          '现有工具：临时邮箱、临时邮箱Pro、临时邮箱·云、视频去水印、白描取字、图片编辑器、影视搜索。不读取手机号，不上传通讯录，粘贴的链接只存在本机。',
-        showCancel: false,
-        confirmText: '知道了'
-      })
+      this.triggerEvent('close')
+      wx.navigateTo({ url: '/pages/tools/about/about' })
     }
   }
 })

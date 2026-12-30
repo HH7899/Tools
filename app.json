@@ -22,7 +22,8 @@
         "mailpro/history/history",
         "mailpro/stats/stats",
         "mailpro/mail/detail",
-        "qrcode/qrcode"
+        "qrcode/qrcode",
+        "about/about"
       ]
     }
   ],
