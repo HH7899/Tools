@@ -8,9 +8,9 @@
 const feedPresets = require('../../../utils/feedPresets')
 const store = require('../../../utils/feedSourceStore')
 
-// 内置预设 75 条 + 本机保存项合并（与短视频页同一口径）
+// 内置预设 + 本机保存项合并（与短视频页同一口径）；历史自定义不回流
 function loadSources() {
-  return feedPresets.merge(store.local())
+  return feedPresets.merge(feedPresets.stripCustom(store.local()))
 }
 
 // 按 source 聚合成分组区块，组内保持原顺序；自定义组即使为空也保留展示
@@ -57,8 +57,9 @@ Page({
       .sync()
       .then(function (r) {
         self.pulling = false
-        const list = store.saveLocal(r && r.exists ? r.sources || [] : [])
-        self.setData({ sources: list, total: list.length })
+        const list = feedPresets.stripCustom(r && r.exists ? r.sources || [] : [])
+        const saved = store.saveLocal(list)
+        self.setData({ sources: saved, total: saved.length })
         self.load()
       })
       .catch(function () {
@@ -190,23 +191,17 @@ Page({
   restore() {
     const self = this
     wx.showModal({
-      title: '恢复内置接口',
-      content: '把内置预设补回列表（已有的不会重复）。',
+      title: '清空自定义接口',
+      content: '只保留内置接口，当前已添加的自定义接口会全部删除；以后需要可再手动添加。',
+      confirmText: '清空',
+      confirmColor: '#FF4D4F',
       success(res) {
         if (!res.confirm) return
-        const arr = self.data.sources.slice()
-        const have = {}
-        for (let i = 0; i < arr.length; i++) have[arr[i].name + '|' + arr[i].url] = 1
-        const presets = feedPresets.build()
-        let added = 0
-        for (let i = 0; i < presets.length; i++) {
-          const k = presets[i].name + '|' + presets[i].url
-          if (have[k] || have[presets[i].id]) continue
-          arr.push(presets[i])
-          added++
-        }
-        self.save(arr, self.data.activeId || (arr[0] && arr[0].id) || '')
-        wx.showToast({ title: added ? '补回 ' + added + ' 个' : '已是最全', icon: 'none' })
+        const arr = feedPresets.build()
+        let active = self.data.activeId
+        if (active && !feedPresets.isPreset(active)) active = (arr[0] && arr[0].id) || ''
+        self.save(arr, active)
+        wx.showToast({ title: '已恢复内置', icon: 'none' })
       }
     })
   },

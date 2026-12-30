@@ -94,7 +94,7 @@ Page({
     this.tried = {}
     this._restored = false
 
-    const saved = store.local()
+    const saved = feedPresets.stripCustom(store.local())
     const sources = this.mergeSources(saved)
     this.setData({
       list: [],
@@ -205,7 +205,7 @@ Page({
       .sync()
       .then(function (r) {
         self.syncing = false
-        const list = (r && r.sources) || []
+        const list = feedPresets.stripCustom((r && r.sources) || [])
         const saved = store.saveLocal(r && r.exists ? list : [])
         const after = self.mergeSources(saved)
         self.setData({ sources: after })

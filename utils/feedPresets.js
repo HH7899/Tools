@@ -117,6 +117,23 @@ function groupName(key) {
   return key
 }
 
+// 内置 id 白名单（47 在线直源 + 28 本地快照）
+const PRESET_IDS = {}
+build().forEach(function (p) { PRESET_IDS[p.id] = 1 })
+
+function isPreset(id) {
+  return !!PRESET_IDS[id]
+}
+
+// 从保存项里只保留内置条目（丢弃历史用户自定义），内置运行态（state/noPage/cloud）照常保留
+function stripCustom(saved) {
+  const out = []
+  ;(saved || []).forEach(function (s) {
+    if (s && s.id && PRESET_IDS[s.id]) out.push(s)
+  })
+  return out
+}
+
 // 管理页 / 面板里源分组的展示顺序与名称（oi1 为加密分类，不在源列表内）
 const SOURCE_GROUPS = [
   { key: 'oi2', name: 'OI2' },
@@ -126,4 +143,4 @@ const SOURCE_GROUPS = [
   { key: 'custom', name: '自定义' }
 ]
 
-module.exports = { GROUPS: GROUPS, SOURCE_GROUPS: SOURCE_GROUPS, PRESETS: PRESETS, build: build, merge: merge, groupName: groupName }
+module.exports = { GROUPS: GROUPS, SOURCE_GROUPS: SOURCE_GROUPS, PRESETS: PRESETS, build: build, merge: merge, groupName: groupName, PRESET_IDS: PRESET_IDS, isPreset: isPreset, stripCustom: stripCustom }
