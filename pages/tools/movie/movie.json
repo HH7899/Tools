@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "影视搜索",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "tool-head": "/components/tool-head/tool-head"
+  }
+}

@@ -1,0 +1,64 @@
+<page-meta page-style="{{mineOpen ? 'overflow: hidden;' : ''}}"></page-meta>
+
+<view class="page">
+
+  <view class="search">
+    <view class="search-ico">🔍</view>
+    <input
+      class="search-input"
+      value="{{kw}}"
+      placeholder="搜索"
+      placeholder-class="ph"
+      bindinput="onSearch"
+      confirm-type="search"
+    />
+    <view wx:if="{{kw}}" class="search-clear" bindtap="clearKw">×</view>
+    <view class="search-settings" bindtap="openMine">
+      <image class="settings-ico" src="/assets/settings.png" mode="aspectFit"></image>
+    </view>
+  </view>
+
+  <view wx:if="{{kw}}" class="result-head">
+    <view class="result-title">搜索结果</view>
+    <view class="result-num">{{tools.length}} 个匹配</view>
+  </view>
+
+  <view class="tool-grid">
+    <view
+      wx:for="{{tools}}"
+      wx:key="id"
+      class="tool-card"
+      data-route="{{item.route}}"
+      data-id="{{item.id}}"
+      bindtap="openTool"
+    >
+      <view class="tool-ico" style="background:linear-gradient(145deg,{{item.color}} 0%,{{item.color2}} 100%)">
+        <text>{{item.char}}</text>
+      </view>
+      <view class="tool-copy">
+        <view class="tool-name">{{item.name}}</view>
+        <view class="tool-desc">{{item.desc}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{tools.length === 0}}" class="empty">
+    <view class="empty-mark">空</view>
+    <view class="empty-title">没有找到匹配的工具</view>
+    <view class="empty-sub">换个关键词试试，现在有「临时邮箱」「视频去水印」「白描取字」「图片编辑器」「影视搜索」</view>
+    <view class="empty-suggest">
+      <view class="empty-suggest-label">试试这些</view>
+      <view class="empty-tags">
+        <view
+          class="empty-tag"
+          wx:for="{{suggests}}"
+          wx:key="*this"
+          data-kw="{{item}}"
+          bindtap="onSuggest"
+        >{{item}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<me-panel open="{{mineOpen}}" bind:close="closeMine"></me-panel>

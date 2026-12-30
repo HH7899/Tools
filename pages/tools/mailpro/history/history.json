@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "mailpro-tab": "/components/mailpro-tab/index"
+  },
+  "backgroundColor": "#F2F3F5"
+}

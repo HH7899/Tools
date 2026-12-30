@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "视频去水印",
+  "usingComponents": {
+    "tool-head": "/components/tool-head/tool-head"
+  }
+}

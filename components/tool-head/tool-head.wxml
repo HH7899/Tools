@@ -1,0 +1,9 @@
+<view class="tool-head">
+  <view class="th-glow" style="background:{{view.tint}}"></view>
+  <view class="th-ico" style="background:{{view.tint}};color:{{view.color}}">{{view.char}}</view>
+  <view class="th-main">
+    <view class="th-kicker" style="color:{{view.color}}">{{view.kicker}}</view>
+    <view class="th-name">{{view.name}}</view>
+    <view class="th-desc" wx:if="{{view.desc}}">{{view.desc}}</view>
+  </view>
+</view>

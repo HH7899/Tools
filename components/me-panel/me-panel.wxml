@@ -1,0 +1,59 @@
+<view wx:if="{{open}}" class="me-mask" bindtap="close" catchtouchmove="noop"></view>
+
+<view wx:if="{{open}}" class="me-sheet" catchtouchmove="noop">
+  <view class="me-head">
+    <view class="me-title">设置</view>
+    <view class="me-close" bindtap="close">×</view>
+  </view>
+
+  <scroll-view scroll-y class="me-body">
+    <view class="card settings-card">
+      <view class="acc-card" bindtap="tapAccount">
+        <view class="acc-avatar-wrap">
+          <image wx:if="{{account && avatar}}" class="acc-avatar" src="{{avatar}}" mode="aspectFill" binderror="onAvaErr"></image>
+          <view wx:elif="{{account}}" class="acc-avatar acc-avatar-text">
+            <text class="acc-avatar-mark">{{avatarMark}}</text>
+          </view>
+          <view wx:else class="acc-avatar acc-avatar-empty">
+            <view class="acc-sil-head"></view>
+            <view class="acc-sil-body"></view>
+          </view>
+          <view wx:if="{{!account}}" class="acc-dot"></view>
+        </view>
+
+        <view class="acc-copy">
+          <view class="acc-name">{{account ? nickName : '微信一键登录'}}</view>
+          <view wx:if="{{!account}}" class="acc-sub">登录后自己挑要用的功能，换手机也在</view>
+        </view>
+
+        <view wx:if="{{account}}" class="acc-tag">已登录</view>
+        <view wx:else class="acc-go">{{logging ? '登录中…' : '登录 ›'}}</view>
+      </view>
+
+
+      <view class="menu-list">
+        <view class="menu-row" bindtap="clearCache">
+          <view class="menu-copy">
+            <view class="menu-name">清除本机缓存</view>
+          </view>
+          <view class="menu-arrow">›</view>
+        </view>
+        <view class="menu-row menu-row-feedback">
+          <view class="menu-copy">
+            <view class="menu-name">意见反馈</view>
+          </view>
+          <view class="menu-arrow">›</view>
+          <button class="menu-cover" open-type="feedback"></button>
+        </view>
+        <view class="menu-row" bindtap="showAbout">
+          <view class="menu-copy">
+            <view class="menu-name">关于工具收集箱</view>
+          </view>
+          <view class="menu-arrow">›</view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>
+
+<user-panel open="{{profileOpen}}" bind:close="closeProfile" bind:login="onLogin" bind:logout="onLogout"></user-panel>

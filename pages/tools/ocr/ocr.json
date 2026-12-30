@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "图片转文字",
+  "navigationBarBackgroundColor": "#ffffff",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "tool-head": "/components/tool-head/tool-head"
+  }
+}

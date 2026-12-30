@@ -1,0 +1,115 @@
+<view class="mp-back" style="top:{{statusBarHeight}}px" bindtap="goBack">
+  <view class="mp-back-ico">‹</view>
+</view>
+<view class="wrap">
+  <view class="nav" style="height:{{headerHeight}}px">
+    <view style="height:{{statusBarHeight}}px"></view>
+    <view class="nav-title" style="height:{{navBarHeight}}px">临时邮箱mail</view>
+  </view>
+  <view style="height:{{headerHeight}}px"></view>
+
+  <view class="hero">
+    <view class="tabs">
+      <view
+        wx:for="{{types}}"
+        wx:key="key"
+        class="tab {{type === item.key ? 'on' : ''}}"
+        data-type="{{item.key}}"
+        bindtap="switchType"
+      >
+        <text>{{item.label}}</text>
+        <view class="tab-line" wx:if="{{type === item.key}}"></view>
+      </view>
+    </view>
+
+    <view class="mailcard">
+      <view class="star {{favorite ? 'on' : ''}}" bindtap="toggleFav">{{favorite ? '★' : '☆'}}</view>
+      <view class="addr">
+        <text class="addr-name">{{name}}</text>
+        <view class="addr-dom"><text>@{{domain}}</text><text class="caret">▾</text></view>
+      </view>
+      <view class="copy-pill" bindtap="copyAddress">复制邮箱账号</view>
+    </view>
+  </view>
+
+  <view class="sheet">
+    <view class="quick">
+      <view class="q" bindtap="changeMailbox">
+        <view class="q-ico q-orange">⇄</view>
+        <text class="q-label">换个邮箱</text>
+      </view>
+      <view class="q" bindtap="openCustom">
+        <view class="q-ico q-blue">✎</view>
+        <text class="q-label">自定义邮箱</text>
+      </view>
+      <view class="q" bindtap="manualRefresh">
+        <view class="q-ico q-green">↻</view>
+        <text class="q-label">刷新收件箱</text>
+      </view>
+    </view>
+
+    <view class="inbox">
+      <view class="inbox-head">
+        <text class="inbox-title">收件箱</text>
+        <view class="dot"></view>
+        <text class="conn">已连接</text>
+        <text class="cd">({{countdown}}s后自动刷新，共有{{mailCount}}封邮件)</text>
+      </view>
+
+      <view class="maillist">
+        <view class="mail" wx:for="{{emails}}" wx:key="id" data-id="{{item.id}}" bindtap="openMail">
+          <view class="avatar">邮</view>
+          <view class="mail-body">
+            <text class="mail-title">{{item.subject}}</text>
+            <text class="mail-desc">{{item.desc}}</text>
+          </view>
+          <text class="mail-time">{{item.timeText}}</text>
+        </view>
+      </view>
+
+      <view class="mail-empty" wx:if="{{!emails.length}}">
+        <view class="me-ico">✉</view>
+        <text class="me-t">还没有收到邮件</text>
+        <text class="me-s">把这页留着，对方发信后会自动出现</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="mask" wx:if="{{showCustom}}" bindtap="closeCustom">
+    <view class="dialog" catchtap="noop">
+      <view class="dlg-title">自定义{{typesLabel}}</view>
+      <view class="dlg-input">
+        <input
+          class="dlg-edit"
+          value="{{customName}}"
+          placeholder="输入账号名"
+          placeholder-class="ph"
+          maxlength="20"
+          bindinput="onCustomInput"
+        />
+        <text class="dlg-suffix">@{{customDomain}}</text>
+      </view>
+      <view class="dlg-label">选择域名</view>
+      <view class="dlg-domains">
+        <view
+          class="dlg-domain"
+          wx:for="{{customDomains}}"
+          wx:key="*this"
+          data-domain="{{item}}"
+          bindtap="pickDomain"
+        >
+          <text class="dlg-domain-text">@{{item}}</text>
+          <view class="radio {{customDomain === item ? 'on' : ''}}">
+            <view class="radio-dot" wx:if="{{customDomain === item}}"></view>
+          </view>
+        </view>
+      </view>
+      <view class="dlg-actions">
+        <view class="dlg-btn cancel" bindtap="closeCustom">取消</view>
+        <view class="dlg-btn ok" bindtap="confirmCustom">立即创建</view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<mailpro-tab selected="0" />

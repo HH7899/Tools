@@ -1,0 +1,9 @@
+{
+  "name": "oiProxy",
+  "version": "1.0.0",
+  "description": "oi 后端中转代理",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

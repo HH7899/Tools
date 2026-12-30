@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "subPackages": [
+    {
+      "root": "pages/tools",
+      "name": "tools",
+      "pages": [
+        "tempMail/tempMail",
+        "guerrilla/guerrilla",
+        "mailbox/mailbox",
+        "videoFeed/videoFeed",
+        "videoFeed/sources",
+        "videoParse/videoParse",
+        "webview/webview",
+        "imageEditor/imageEditor",
+        "wallpaper/wallpaper",
+        "ocr/ocr",
+        "movie/movie",
+        "mailpro/home/home",
+        "mailpro/history/history",
+        "mailpro/stats/stats",
+        "mailpro/mail/detail",
+        "qrcode/qrcode"
+      ]
+    }
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "工具收集箱",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4F5F7"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,91 @@
+<view class="page">
+
+  <tool-head tool-id="videoParse" kicker="视频去水印" tname="无水印下载" tdesc="抖音 · 快手 · 小红书 · B站，粘贴链接就能拿原片" tchar="水" tcolor="#16A34A" />
+
+  <!-- 输入 -->
+  <view class="card">
+    <view class="sec-title">粘贴分享链接</view>
+    <textarea
+      class="textarea wp-input"
+      value="{{text}}"
+      placeholder="把「复制链接」的整段文案粘进来，例如：7.66 复制打开抖音…"
+      placeholder-class="ph"
+      maxlength="600"
+      auto-height
+      bindinput="onText"
+    />
+
+    <view class="wp-row">
+      <view class="wp-plat {{platform ? 'on' : ''}}" bindtap="tapPlat">{{platformName}}</view>
+      <view class="wp-actions">
+        <view class="btn btn-gray btn-sm" bindtap="paste">粘贴</view>
+        <view class="btn btn-ghost btn-sm" bindtap="clearAll">清空</view>
+      </view>
+    </view>
+
+    <view class="api-toggle" bindtap="toggleApi">
+      <text>{{apiOpen ? '收起' : '自备解析接口（可选）'}}</text>
+      <text class="api-arrow {{apiOpen ? 'up' : ''}}">›</text>
+    </view>
+
+    <view class="api-box" wx:if="{{apiOpen}}">
+      <input
+        class="input wp-api"
+        value="{{api}}"
+        placeholder="https://你的接口/api?url={url}"
+        placeholder-class="ph"
+        bindinput="onApi"
+      />
+      <view class="hint">接口用 {url} 表示要解析的链接，返回 JSON 里带 mp4 地址即可；不填就走内置解析。</view>
+    </view>
+
+    <view class="btn btn-primary wp-go {{loading ? 'loading' : ''}}" bindtap="parse">
+      {{loading ? '解析中…' : '解析无水印'}}
+    </view>
+
+    <view class="wp-err" wx:if="{{err}}">{{err}}</view>
+  </view>
+
+  <!-- 结果 -->
+  <view class="card wp-res" wx:if="{{res}}">
+    <view class="wp-cover-box">
+      <image class="wp-cover" src="{{res.cover}}" mode="aspectFill" wx:if="{{res.cover}}" />
+      <view class="wp-cover ph-cover" wx:else bindtap="tapPlat">{{res.platformName}}</view>
+      <view class="wp-tag" bindtap="tapPlat">{{res.platformName}}</view>
+      <view class="wp-tag via">{{res.via}}</view>
+    </view>
+
+    <view class="wp-title">{{res.title || '未命名视频'}}</view>
+    <view class="wp-author" wx:if="{{res.author}}">@{{res.author}}</view>
+
+    <view class="wp-link">
+      <text class="wp-link-label">无水印直链</text>
+      <text class="wp-link-text">{{res.url}}</text>
+    </view>
+
+    <view class="wp-btns">
+      <view class="btn btn-gray wp-btn" bindtap="copyLink">复制直链</view>
+      <view class="btn btn-gray wp-btn" bindtap="togglePlay">{{playing ? '收起预览' : '预览'}}</view>
+      <view class="btn btn-primary wp-btn" bindtap="saveVideo">{{saving ? '保存中…' : '保存相册'}}</view>
+    </view>
+
+    <video
+      wx:if="{{playing}}"
+      class="wp-video"
+      src="{{res.url}}"
+      autoplay
+      controls
+      object-fit="contain"
+    />
+  </view>
+
+  <!-- 说明 -->
+  <view class="card wp-note">
+    <view class="sec-title">说明</view>
+    <view class="wp-note-line">· 只解析公开作品，私密、已删除、需登录的内容拿不到。</view>
+    <view class="wp-note-line">· 抖音、快手反爬较严，内置解析偶尔会被拦；这时在「自备解析接口」里填一个可用接口即可。</view>
+    <view class="wp-note-line">· 保存相册时会把视频临时转存到云端再写入相册，写入后立即删除；请用于个人观看，尊重原作者版权。</view>
+    <view class="wp-note-line">· 双击左边那个平台标签（待识别 / 抖音 / 快手…）可以进入短视频（上下滑）页。</view>
+  </view>
+
+</view>

@@ -1,0 +1,53 @@
+<view class="wrap">
+  <view class="nav" style="height:{{headerHeight}}px">
+    <view style="height:{{statusBarHeight}}px"></view>
+    <view class="nav-bar" style="height:{{navBarHeight}}px">
+      <view class="back" bindtap="back">‹</view>
+      <view class="nav-title" style="height:{{navBarHeight}}px">邮件详情</view>
+    </view>
+  </view>
+  <view style="height:{{headerHeight}}px"></view>
+
+  <view class="card">
+    <view class="subject">{{subject}}</view>
+    <view class="time">{{timeText}}</view>
+
+    <view class="meta">
+      <view class="meta-row" bindtap="copyFrom">
+        <view class="meta-label">发件人</view>
+        <view class="meta-value">
+          <text class="meta-name">{{fromName}}</text>
+          <text class="meta-addr">{{fromAddr}}</text>
+        </view>
+        <text class="meta-copy">⧉</text>
+      </view>
+      <view class="meta-row" bindtap="copyTo">
+        <view class="meta-label">收件人</view>
+        <view class="meta-value">
+          <text class="meta-name">{{toAddr}}</text>
+        </view>
+        <text class="meta-copy">⧉</text>
+      </view>
+    </view>
+
+    <view class="modes">
+      <view
+        class="mode {{mode === item.key ? 'on' : ''}}"
+        wx:for="{{modes}}"
+        wx:key="key"
+        data-key="{{item.key}}"
+        bindtap="switchMode"
+      >{{item.label}}</view>
+    </view>
+
+
+    <view class="body" wx:if="{{mode === 'text'}}">
+      <view class="body-line" wx:for="{{bodyLines}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="body" wx:else>
+      <view class="important">重要提醒</view>
+      <view class="body-line" wx:for="{{bodyLines}}" wx:key="*this">{{item}}</view>
+    </view>
+  </view>
+</view>

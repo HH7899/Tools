@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "navigationBarTitleText": "短视频",
+  "disableScroll": true,
+  "backgroundColor": "#05070c",
+  "backgroundTextStyle": "dark",
+  "navigationBarTextStyle": "white"
+}

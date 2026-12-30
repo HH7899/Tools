@@ -1,0 +1,9 @@
+{
+  "name": "hotList",
+  "version": "1.0.0",
+  "description": "实时热点热搜榜（百度热搜）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

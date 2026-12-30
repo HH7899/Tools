@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "mail-24mail": "/components/mail-24mail/index",
+    "mail-pro": "/components/mail-pro/index",
+    "mail-cloud": "/components/mail-cloud/index"
+  }
+}

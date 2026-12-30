@@ -1,0 +1,38 @@
+.bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -1rpx 0 rgba(0, 0, 0, 0.06);
+}
+
+.item {
+  flex: 1;
+  height: 108rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ico {
+  width: 46rpx;
+  height: 46rpx;
+}
+
+.label {
+  font-size: 21rpx;
+  line-height: 30rpx;
+  margin-top: 4rpx;
+  color: #8E8E93;
+}
+
+.label.on {
+  color: #111111;
+  font-weight: 600;
+}

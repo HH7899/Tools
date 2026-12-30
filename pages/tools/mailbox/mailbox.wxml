@@ -1,0 +1,17 @@
+<view class="mb-page">
+  <view class="mb-nav">
+    <view class="mb-back" bindtap="back">‹</view>
+    <view class="mb-title">临时邮箱</view>
+    <view class="mb-right"></view>
+  </view>
+
+  <view class="mb-tabs">
+    <view class="mb-tab {{tab === 'mail' ? 'on' : ''}}" data-tab="mail" bindtap="switchTab">24mail</view>
+    <view class="mb-tab {{tab === 'pro' ? 'on' : ''}}" data-tab="pro" bindtap="switchTab">Pro</view>
+    <view class="mb-tab {{tab === 'cloud' ? 'on' : ''}}" data-tab="cloud" bindtap="switchTab">云版</view>
+  </view>
+
+  <mail-24mail wx:if="{{tab === 'mail'}}" />
+  <mail-pro wx:if="{{tab === 'pro'}}" />
+  <mail-cloud wx:if="{{tab === 'cloud'}}" />
+</view>

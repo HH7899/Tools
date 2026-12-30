@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "tool-head": "/components/tool-head/tool-head"
+  }
+}

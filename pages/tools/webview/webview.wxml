@@ -1,0 +1,15 @@
+<view class="page">
+  <tool-head tool-id="webview" kicker="{{kick}}" tname="{{title}}" tdesc="{{desc}}" tchar="网" tcolor="#2563EB" />
+
+  <view wx:if="{{!opened}}" class="card wv-card">
+    <view class="wv-url">{{url}}</view>
+    <view class="wv-note">小程序内打开网页需要该地址是小程序「业务域名」；第三方站点通常无法通过校验，加载失败时可以把链接复制到浏览器打开，功能完全一样。</view>
+    <view wx:if="{{failed}}" class="wv-fail">刚才没加载出来，多半是业务域名没配置，复制链接用浏览器打开即可。</view>
+    <view class="btn-row">
+      <view class="btn btn-primary" bindtap="open">打开网页</view>
+      <view class="btn btn-ghost" bindtap="copy">复制链接</view>
+    </view>
+  </view>
+
+  <web-view wx:if="{{opened}}" src="{{url}}" binderror="onError"></web-view>
+</view>

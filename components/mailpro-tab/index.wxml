@@ -1,0 +1,13 @@
+<view class="bar">
+  <view
+    class="item"
+    wx:for="{{list}}"
+    wx:key="pagePath"
+    data-index="{{index}}"
+    data-path="{{item.pagePath}}"
+    bindtap="switchTab"
+  >
+    <image class="ico" src="{{selected === index ? item.iconActive : item.icon}}" mode="aspectFit" />
+    <text class="label {{selected === index ? 'on' : ''}}">{{item.text}}</text>
+  </view>
+</view>

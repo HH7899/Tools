@@ -1,0 +1,59 @@
+.qr-page {
+  padding-top: 14rpx;
+}
+
+.qr-in {
+  height: 180rpx;
+}
+
+.qr-err {
+  margin-top: 12rpx;
+  font-size: 23rpx;
+  color: #E4572E;
+}
+
+.qr-show {
+  text-align: center;
+}
+
+.qr-img {
+  width: 420rpx;
+  height: 420rpx;
+  margin: 6rpx auto 0;
+  border-radius: 18rpx;
+  background: #FFFFFF;
+}
+
+.qr-tip {
+  margin: 14rpx 0 18rpx;
+  font-size: 22rpx;
+  color: #99A0AC;
+}
+
+.qr-decode {
+  margin-top: 18rpx;
+}
+
+.qr-decode-text {
+  padding: 18rpx 20rpx;
+  background: #F4F5F7;
+  border-radius: 14rpx;
+  font-size: 25rpx;
+  line-height: 1.6;
+  color: #1F2937;
+  word-break: break-all;
+}
+
+.qr-note {
+  font-size: 23rpx;
+  line-height: 1.85;
+  color: #6B7280;
+}
+
+.qr-canvas {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 300px;
+  height: 300px;
+}

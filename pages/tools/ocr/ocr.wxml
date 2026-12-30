@@ -1,0 +1,54 @@
+<view class="page">
+  <tool-head tool-id="baimiao" kicker="图片转文字" tname="白描取字" tdesc="拍照或选图，直接在站内取出文字" tchar="描" tcolor="#2563EB" />
+
+  <!-- 选图区 -->
+  <view wx:if="{{!img}}" class="card oc-empty">
+    <view class="oc-empty-mark">字</view>
+    <view class="oc-empty-title">选一张带文字的图片</view>
+    <view class="oc-empty-sub">支持截图、照片、扫描件；识别完可直接改字、复制</view>
+    <view class="oc-btns">
+      <view class="oc-btn primary" bindtap="pickCamera">拍照</view>
+      <view class="oc-btn" bindtap="pickAlbum">相册</view>
+    </view>
+  </view>
+
+  <block wx:else>
+    <view class="card oc-stage">
+      <image class="oc-img" src="{{img}}" mode="widthFix" bindtap="preview"></image>
+      <view class="oc-ops">
+        <view class="oc-op" bindtap="pickAlbum">换图</view>
+        <view class="oc-op {{busy ? 'off' : ''}}" bindtap="runOcr">{{busy ? '识别中…' : '重新识别'}}</view>
+      </view>
+    </view>
+
+    <view wx:if="{{err}}" class="card oc-err">
+      <view class="oc-err-title">这次没识别出来</view>
+      <view class="oc-err-body">{{err}}</view>
+      <view wx:if="{{needKey}}" class="oc-key">
+        <input class="oc-key-input" value="{{key}}" placeholder="可选：粘贴你自己的 ocr.space 免费 key" placeholder-class="oc-ph" bindinput="onKey" />
+        <view class="oc-key-save" bindtap="saveKey">保存</view>
+      </view>
+    </view>
+
+    <view wx:if="{{busy}}" class="card oc-tip">正在{{step || '识别'}}，第一次要十几秒，别退出页面。</view>
+
+    <view wx:if="{{text !== ''}}" class="card oc-result">
+      <view class="oc-result-head">
+        <view class="oc-result-title">识别结果</view>
+        <view class="oc-result-meta">{{charCount}} 字</view>
+      </view>
+      <textarea class="oc-text" value="{{text}}" bindinput="onEdit" auto-height maxlength="-1" placeholder="识别到的文字会出现在这里"></textarea>
+      <view class="oc-result-ops">
+        <view class="oc-op" bindtap="copy">复制全部</view>
+        <view class="oc-op" bindtap="clearText">清空</view>
+      </view>
+    </view>
+
+    <view wx:elif="{{!busy && !err}}" class="card oc-tip">点「识别」开始取字。</view>
+  </block>
+
+  <view class="card oc-note">
+    <view class="oc-note-line">· 图片只在识别时上传一次，不留在服务器。</view>
+    <view class="oc-note-line">· 排版复杂的表格、公式，识别成纯文本会有换行错位。</view>
+  </view>
+</view>

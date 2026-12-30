@@ -1,0 +1,9 @@
+{
+  "name": "movie",
+  "version": "1.0.0",
+  "description": "DBXYS 影视列表/搜索/详情/播放直链",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

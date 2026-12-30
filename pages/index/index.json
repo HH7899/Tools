@@ -1,0 +1,9 @@
+{
+  "navigationBarTitleText": "工具收集箱",
+  "navigationBarBackgroundColor": "#FFFFFF",
+  "navigationBarTextStyle": "black",
+  "backgroundColor": "#F4F5F7",
+  "usingComponents": {
+    "me-panel": "/components/me-panel/me-panel"
+  }
+}

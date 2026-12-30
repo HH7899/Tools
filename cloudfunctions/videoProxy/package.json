@@ -1,0 +1,7 @@
+{
+  "name": "videoProxy",
+  "version": "1.0.0",
+  "description": "把任意视频列表接口转发给小程序，免 request 合法域名",
+  "main": "index.js",
+  "dependencies": {}
+}

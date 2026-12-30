@@ -1,0 +1,70 @@
+<view class="mp-back" style="top:{{statusBarHeight}}px" bindtap="goBack">
+  <view class="mp-back-ico">‹</view>
+</view>
+<view class="wrap">
+  <view class="nav" style="height:{{headerHeight}}px">
+    <view style="height:{{statusBarHeight}}px"></view>
+    <view class="nav-title" style="height:{{navBarHeight}}px">临时邮箱mail</view>
+  </view>
+  <view style="height:{{headerHeight}}px"></view>
+
+  <view class="body">
+    <view class="card dark overview">
+      <view class="card-head">
+        <text class="head-ico">▦</text>
+        <text class="head-title light">概览</text>
+      </view>
+      <view class="ov-row">
+        <view class="ov-item">
+          <view class="ov-num"><text class="n">{{received}}</text><text class="u">封</text></view>
+          <text class="ov-label">今日已接收邮件</text>
+        </view>
+        <view class="divider"></view>
+        <view class="ov-item">
+          <view class="ov-num"><text class="n blue">{{createdToday}}</text><text class="u">个</text></view>
+          <text class="ov-label">今日已创建邮箱</text>
+        </view>
+        <view class="divider"></view>
+        <view class="ov-item">
+          <view class="ov-num"><text class="n blue">{{createdTotal}}</text><text class="u">个</text></view>
+          <text class="ov-label">累计已创建邮箱</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card dark">
+      <view class="card-head">
+        <text class="head-ico">▮▮▮</text>
+        <text class="head-title light">今日用量与额度</text>
+        <view class="help" bindtap="showQuotaHelp">说明</view>
+      </view>
+
+      <view class="block">
+        <view class="ring">
+          <view class="ring-inner">
+            <text class="ring-num">{{left}}</text>
+            <text class="ring-unit">个</text>
+            <text class="ring-label">今日剩余</text>
+          </view>
+        </view>
+        <view class="kv">
+          <view class="kv-row">
+            <text class="kv-k">今日已使用</text>
+            <text class="kv-v">{{used}} 个</text>
+            <view class="tag-pill">实时统计</view>
+          </view>
+          <view class="kv-row">
+            <text class="kv-k">今日可使用</text>
+            <text class="kv-v">{{total}} 个</text>
+            <view class="tag-pill">每晚0点重置</view>
+          </view>
+        </view>
+      </view>
+
+
+    </view>
+
+  </view>
+</view>
+
+<mailpro-tab selected="0" />

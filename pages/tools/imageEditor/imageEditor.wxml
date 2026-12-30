@@ -1,0 +1,88 @@
+<view class="page">
+  <tool-head tool-id="imageEditor" kicker="图片编辑器" tname="换底 · 裁剪 · 压缩" tdesc="本地处理，不上传服务器" tchar="图" tcolor="#8B5CF6" />
+
+  <canvas type="2d" id="cv" class="hidden-canvas"></canvas>
+
+  <view wx:if="{{!src}}" class="card ie-empty">
+    <view class="ie-empty-mark">图</view>
+    <view class="ie-empty-title">先选一张图片</view>
+    <view class="ie-empty-sub">支持换底色、裁剪尺寸、压缩体积，全部在这台手机上算完</view>
+    <view class="btn btn-primary ie-pick" bindtap="pick">选择图片</view>
+  </view>
+
+  <block wx:else>
+    <view class="card ie-stage">
+      <image class="ie-preview" src="{{result}}" mode="aspectFit"></image>
+      <view class="ie-meta">
+        <text>原图 {{srcSizeText}}</text>
+        <text class="dot">·</text>
+        <text>当前 {{resultSizeText}}</text>
+      </view>
+    </view>
+
+    <view class="card ie-panel">
+      <view class="ie-tabs">
+        <view class="ie-tab {{tab === 'bg' ? 'on' : ''}}" data-tab="bg" bindtap="switchTab">换底色</view>
+        <view class="ie-tab {{tab === 'crop' ? 'on' : ''}}" data-tab="crop" bindtap="switchTab">裁剪尺寸</view>
+        <view class="ie-tab {{tab === 'zip' ? 'on' : ''}}" data-tab="zip" bindtap="switchTab">压缩体积</view>
+      </view>
+
+      <view wx:if="{{tab === 'bg'}}" class="ie-body">
+        <view class="ie-label">目标底色</view>
+        <view class="ie-colors">
+          <view
+            wx:for="{{colors}}"
+            wx:key="key"
+            class="ie-color {{bgKey === item.key ? 'on' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="pickColor"
+          >
+            <view class="ie-swatch" style="background:{{item.hex}}"></view>
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+        <view class="ie-label">容差 {{tolerance}}</view>
+        <slider min="10" max="100" value="{{tolerance}}" activeColor="#8B5CF6" block-size="20" bindchange="onTolerance" bindend="applyBg" />
+        <view class="ie-hint">按图片四角的颜色做抠色，纯色背景最准；商品图、证件照先换个干净背景再换底。</view>
+      </view>
+
+      <view wx:if="{{tab === 'crop'}}" class="ie-body">
+        <view class="ie-label">常用比例</view>
+        <view class="ie-ratios">
+          <view
+            wx:for="{{ratios}}"
+            wx:key="key"
+            class="ie-chip {{ratioKey === item.key ? 'on' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="pickRatio"
+          >{{item.name}}</view>
+        </view>
+        <view class="ie-label">自定义像素（可选，填了就按这个尺寸居中裁剪）</view>
+        <view class="ie-inputs">
+          <input class="ie-input" type="number" placeholder="宽" value="{{customW}}" bindinput="onCustomW" />
+          <text class="ie-x">×</text>
+          <input class="ie-input" type="number" placeholder="高" value="{{customH}}" bindinput="onCustomH" />
+        </view>
+        <view class="btn btn-ghost ie-apply" bindtap="applyCrop">按此尺寸裁剪</view>
+      </view>
+
+      <view wx:if="{{tab === 'zip'}}" class="ie-body">
+        <view class="ie-label">输出宽度 {{outW}} px</view>
+        <slider min="200" max="{{imgW}}" value="{{outW}}" activeColor="#8B5CF6" block-size="20" bindchange="onOutW" />
+        <view class="ie-label">画质 {{quality}}%</view>
+        <slider min="30" max="95" value="{{quality}}" activeColor="#8B5CF6" block-size="20" bindchange="onQuality" />
+        <view class="btn btn-ghost ie-apply" bindtap="applyZip" loading="{{busy}}">生成压缩图</view>
+      </view>
+
+      <view wx:if="{{tip}}" class="ie-tip">{{tip}}</view>
+    </view>
+
+    <view class="ie-actions">
+      <view class="btn btn-ghost" bindtap="reset">重选</view>
+      <view class="btn btn-primary" bindtap="save">保存到相册</view>
+    </view>
+
+    <view class="ie-note">· 换底色用四角取色 + 容差匹配，适合纯色背景；复杂背景会留下边缘残色。</view>
+    <view class="ie-note">· 输出统一存 JPG，透明背景会被填成白底。</view>
+  </block>
+</view>

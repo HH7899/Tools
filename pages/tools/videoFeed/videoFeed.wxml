@@ -1,0 +1,194 @@
+<page-meta page-style="{{panel ? 'overflow: hidden;' : ''}}"></page-meta>
+
+<view class="feed">
+  <swiper
+    class="feed-swiper"
+    vertical
+    circular="{{list.length > 1}}"
+    current="{{cur}}"
+    bindchange="onSwiper"
+    duration="260"
+  >
+    <swiper-item wx:for="{{list}}" wx:key="url">
+      <view class="item" data-i="{{index}}" bindtap="togglePlay">
+        <video
+          wx:if="{{item.kind !== 'image'}}"
+          id="v{{index}}"
+          class="video"
+          data-i="{{index}}"
+          src="{{item.url}}"
+          poster="{{item.cover}}"
+          object-fit="cover"
+          autoplay="{{cur === index}}"
+          loop="{{loopMode}}"
+          muted="{{muted}}"
+          controls="{{false}}"
+          show-center-play-btn="{{false}}"
+          show-play-btn="{{false}}"
+          enable-progress-gesture="{{false}}"
+          bindended="onEnded"
+          bindplay="onFirstFrame"
+          binderror="onVideoErr"
+        ></video>
+        <image
+          wx:else
+          class="pic"
+          src="{{item.url}}"
+          mode="aspectFill"
+          bindload="onFirstFrame"
+          binderror="onPicErr"
+        ></image>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 新条首帧未上屏：半透明暗底 + 轻量转圈，避免翻页透出上一条末帧 -->
+  <view wx:if="{{list.length && !ready}}" class="feed-mask">
+    <view class="feed-spinner"></view>
+  </view>
+
+  <!-- 中央播放钮：仅用户手动暂停态显示，点击继续播放 -->
+  <view wx:if="{{!playing && list.length}}" class="center-play" catchtap="togglePlay">
+    <view class="center-ico"></view>
+  </view>
+
+  <!-- 连续几条都加载不出来 -->
+  <view wx:if="{{badTip}}" class="feed-empty">
+    <view class="fe-ico">!</view>
+    <view class="fe-title">片源加载不出来</view>
+    <view class="fe-sub">{{badTip}}</view>
+  </view>
+
+  <!-- 取源中 / 没出片时的提示，别让用户对着一块黑屏 -->
+  <view wx:if="{{!list.length}}" class="feed-empty">
+    <view class="fe-ico">{{loadingMore ? '◌' : '▷'}}</view>
+    <view class="fe-title">{{loadingMore ? '正在取片源…' : '这个分类没出片'}}</view>
+    <view class="fe-sub">{{loadingMore ? '第一次取源要等几秒，别退出' : (listTip || '点右下角「分类」，换一个分类试试')}}</view>
+  </view>
+
+  <!-- 右侧只留三个图标按钮：循环/顺序切换、静音、切换接口（不显示文字） -->
+  <view class="rail">
+    <view class="rail-btn" catchtap="toggleLoop">
+      <view class="rail-ico {{loopMode ? 'on' : ''}}">
+        <view class="ico {{loopMode ? 'ico-loop' : 'ico-next'}}"></view>
+      </view>
+    </view>
+    <view class="rail-btn" catchtap="toggleMute">
+      <view class="rail-ico {{muted ? 'on' : ''}}">
+        <view class="ico {{muted ? 'ico-mute' : 'ico-sound'}}"></view>
+      </view>
+    </view>
+    <view class="rail-btn" catchtap="openPanel">
+      <view class="rail-ico">
+        <view class="ico ico-src"></view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{panel}}" class="sheet-mask" bindtap="closePanel" catchtouchmove="noop"></view>
+
+<!-- 右侧抽屉（对齐计算器 HomeScreen DrawerCategory：分类 + 接口源，分组 chips 过滤） -->
+<view wx:if="{{panel && stage === 'list'}}" class="drawer">
+  <view class="drawer-head">
+    <view class="drawer-title">分类</view>
+    <view class="drawer-back" bindtap="closePanel">‹</view>
+  </view>
+
+  <scroll-view scroll-y class="drawer-body">
+    <view class="drawer-card">
+      <view class="chips">
+        <scroll-view scroll-x class="chips-scroll">
+          <view class="chips-inner">
+            <view
+              wx:for="{{chips}}"
+              wx:key="key"
+              class="chip {{activeGroup === item.key ? 'on' : ''}}"
+              data-key="{{item.key}}"
+              bindtap="onPickGroup"
+            >{{item.name}}</view>
+          </view>
+        </scroll-view>
+      </view>
+      <view class="grid">
+        <view
+          wx:for="{{drawerEntries}}"
+          wx:key="id"
+          class="cell {{selectedId === item.id ? 'on' : ''}}"
+          data-id="{{item.id}}"
+          data-mode="{{item.mode}}"
+          data-source="{{item.source}}"
+          data-cat="{{item.categoryId}}"
+          data-url="{{item.url}}"
+          data-kind="{{item.kind}}"
+          data-name="{{item.name}}"
+          bindtap="pickEntry"
+        >
+          <view class="cell-name">{{item.name}}</view>
+        </view>
+      </view>
+      <view class="drawer-manage" bindtap="openManager">管理接口</view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 新建 / 编辑接口（原自定义源管理，保留） -->
+<view wx:if="{{panel && stage === 'form'}}" class="sheet" catchtouchmove="noop">
+  <view class="sheet-head">
+    <view class="sheet-title">{{formId ? '编辑接口' : '新建接口'}}</view>
+    <view class="sheet-close" bindtap="cancelForm">×</view>
+  </view>
+
+  <view class="fld">
+    <view class="fld-label">名称</view>
+    <input
+      class="fld-name"
+      value="{{formName}}"
+      placeholder="给这个接口起个名字"
+      placeholder-class="fld-ph"
+      maxlength="24"
+      bindinput="onFormName"
+    />
+  </view>
+
+  <view class="fld">
+    <view class="fld-label">地址</view>
+    <view class="fld-url-wrap">
+      <textarea
+        class="fld-url"
+        value="{{formUrl}}"
+        placeholder="粘贴视频直链或返回 JSON 列表的接口地址"
+        placeholder-class="fld-ph"
+        maxlength="-1"
+        auto-height
+        bindinput="onFormUrl"
+      ></textarea>
+      <view wx:if="{{formUrl}}" class="fld-clear" bindtap="pasteUrl">粘贴</view>
+    </view>
+  </view>
+
+  <view class="fld fld-switch {{formCloud ? 'on' : ''}}">
+    <view class="fld-switch-copy">
+      <view class="fld-switch-name">通过云函数转发</view>
+      <view class="fld-switch-sub">{{formCloud ? '接口地址不受域名限制' : '只播视频直链'}}</view>
+    </view>
+    <view class="sw {{formCloud ? 'on' : ''}}" bindtap="toggleFormCloud" hover-class="sw-hover">
+      <view class="sw-track"></view>
+      <view class="sw-dot"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{formCloud}}" class="fld-note">
+    接口需返回 JSON：<text class="fld-code">{"list":[{"url":"…mp4","title":"…","cover":"…"}]}</text>
+    也支持数组或 data 包裹；地址会自动追加 page、count 参数。
+  </view>
+  <view wx:if="{{!formCloud}}" class="fld-note">关闭转发时，地址要填 mp4 / m3u8 直链，整页只播这一条。</view>
+
+  <view wx:if="{{formErr}}" class="sheet-tip">{{formErr}}</view>
+
+  <view class="sheet-actions">
+    <view wx:if="{{formId}}" class="form-del" bindtap="delSource">删除</view>
+    <view class="sheet-cancel" bindtap="cancelForm">取消</view>
+    <view class="sheet-ok" bindtap="saveForm">保存</view>
+  </view>
+</view>

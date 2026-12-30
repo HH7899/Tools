@@ -1,0 +1,73 @@
+<view class="wp">
+  <!-- 顶栏 -->
+  <view class="wp-bar">
+    <view class="wp-back" wx:if="{{view !== 'grid'}}" bindtap="back">←</view>
+    <view class="wp-title">{{view === 'detail' ? activeName : (view === 'fav' ? '收藏' : view === 'history' ? '历史' : '壁纸')}}</view>
+    <view class="wp-bar-right" wx:if="{{view === 'history' && histList.length}}" bindtap="clearHistory">清空</view>
+  </view>
+
+  <!-- 一级：分类网格 -->
+  <view wx:if="{{view === 'grid'}}">
+    <view class="wp-grid">
+      <view class="wp-cat" wx:for="{{cats}}" wx:key="key" data-key="{{item.key}}" bindtap="openCat">
+        <image wx:if="{{item.cover}}" class="wp-cat-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view wx:else class="wp-cat-cover ph" style="background:linear-gradient(145deg,{{item.color}},#FFA45C)"><text>{{item.char}}</text></view>
+        <view class="wp-cat-mask"></view>
+        <view class="wp-cat-name">{{item.name}}</view>
+      </view>
+      <view class="wp-cat" bindtap="openFav">
+        <view class="wp-cat-cover entry"><text>★</text></view>
+        <view class="wp-cat-name">收藏</view>
+      </view>
+      <view class="wp-cat" bindtap="openHistory">
+        <view class="wp-cat-cover entry"><text>◷</text></view>
+        <view class="wp-cat-name">历史</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 二级：分类壁纸网格 -->
+  <view wx:if="{{view === 'detail'}}">
+    <view class="wp-tabs"><view class="wp-tab on">全部</view></view>
+    <view class="wp-grid three">
+      <view class="wp-item" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="openPreview">
+        <image class="wp-item-img" src="{{item.thumb}}" mode="aspectFill" />
+      </view>
+    </view>
+    <view class="wp-hint" wx:if="{{loading}}">加载中…</view>
+    <view class="wp-hint" wx:elif="{{listTip}}">{{listTip}}</view>
+  </view>
+
+  <!-- 收藏 -->
+  <view wx:if="{{view === 'fav'}}">
+    <view class="wp-grid two">
+      <view class="wp-item" wx:for="{{favList}}" wx:key="id" data-id="{{item.id}}" bindtap="openPreview">
+        <image class="wp-item-img" src="{{item.thumb}}" mode="aspectFill" />
+      </view>
+    </view>
+    <view class="wp-hint" wx:if="{{!favList.length}}">还没有收藏</view>
+  </view>
+
+  <!-- 历史 -->
+  <view wx:if="{{view === 'history'}}">
+    <view class="wp-grid two">
+      <view class="wp-item" wx:for="{{histList}}" wx:key="id" data-id="{{item.id}}" bindtap="openPreview">
+        <image class="wp-item-img" src="{{item.thumb}}" mode="aspectFill" />
+      </view>
+    </view>
+    <view class="wp-hint" wx:if="{{!histList.length}}">暂无浏览记录</view>
+  </view>
+
+  <!-- 全屏预览 -->
+  <view wx:if="{{preview}}" class="wp-mask" bindtap="closePreview">
+    <image class="wp-preview" src="{{preview.full || preview.url}}" mode="aspectFit" />
+    <view class="wp-back preview-back" catchtap="back">←</view>
+    <view class="wp-rail">
+      <view class="wp-rail-btn" catchtap="toggleFav">
+        <text class="rail-glyph {{favIds[preview.id] ? 'on' : ''}}">{{favIds[preview.id] ? '♥' : '♡'}}</text>
+      </view>
+      <view class="wp-rail-btn" catchtap="save"><text class="rail-glyph">⤓</text></view>
+      <view class="wp-rail-btn" catchtap="copyLink"><text class="rail-glyph">链</text></view>
+    </view>
+  </view>
+</view>

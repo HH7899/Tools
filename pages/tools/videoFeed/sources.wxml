@@ -1,0 +1,78 @@
+<view class="page">
+  <view class="nav">
+    <view class="nav-back" bindtap="back">‹</view>
+    <view class="nav-title">接口管理</view>
+    <view class="nav-right"></view>
+  </view>
+
+  <view class="card status-card">
+    <view class="status-head">
+      <view class="status-title">接口列表</view>
+      <view class="status-ops">
+        <view class="btn-line" bindtap="restore">恢复内置</view>
+        <view class="btn-line" bindtap="add">＋ 添加</view>
+        <view class="btn-line {{checking ? 'busy' : ''}}" bindtap="checkAll">{{checking ? '检测中…' : '检测'}}</view>
+      </view>
+    </view>
+    <view class="status-line">
+      <text class="st-item">共 {{total}} 个</text>
+      <text class="st-item ok">有效 {{okCount}}</text>
+      <text class="st-item bad">失效 {{badCount}}</text>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{sections.length === 0}}">
+    <view class="empty-t">还没有接口</view>
+    <view class="empty-s">点右上角“添加”新建，或“恢复内置”回到全部预设</view>
+  </view>
+
+  <view class="group" wx:for="{{sections}}" wx:key="key" wx:for-item="sec">
+    <view class="group-head">
+      <text class="group-name">{{sec.name}}</text>
+      <text class="group-count">{{sec.count}}</text>
+    </view>
+
+    <view class="group-empty" wx:if="{{sec.count === 0}}">暂无自定义接口，点“添加”新建</view>
+
+    <view
+      wx:for="{{sec.items}}"
+      wx:key="id"
+      wx:for-item="item"
+      class="row {{activeId === item.id ? 'on' : ''}}"
+    >
+      <view class="row-dot {{item.state === 'ok' ? 'ok' : (item.state === 'bad' ? 'bad' : '')}}"></view>
+      <view class="row-main" bindtap="use" data-id="{{item.id}}">
+        <view class="row-name">{{item.name}}</view>
+        <view class="row-url">{{item.url}}</view>
+      </view>
+      <view class="row-btn" catchtap="copy" data-url="{{item.url}}">
+        <view class="ic-copy"></view>
+      </view>
+      <view class="row-btn" catchtap="edit" data-id="{{item.id}}">
+        <view class="ic-gear"></view>
+      </view>
+      <view class="row-btn danger" catchtap="del" data-id="{{item.id}}">
+        <view class="ic-trash"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="foot-tip">高亮行是当前在用接口；点条目即可切换。</view>
+</view>
+
+<view wx:if="{{sheet}}" class="mask" bindtap="closeSheet"></view>
+<view wx:if="{{sheet}}" class="sheet">
+  <view class="sheet-head">
+    <view class="sheet-title">{{editId ? '编辑接口' : '添加接口'}}</view>
+    <view class="sheet-close" bindtap="closeSheet">×</view>
+  </view>
+  <view class="fld-label">名称</view>
+  <input class="fld" value="{{editName}}" placeholder="例如 小姐姐1" bindinput="onName" />
+  <view class="fld-label">地址</view>
+  <textarea class="fld area" value="{{editUrl}}" placeholder="https://…/api" auto-height bindinput="onUrl" />
+  <view class="fld-note">地址需返回 JSON：支持 {"list":[{"url":"…mp4"}]}、纯数组或 data 包裹，也支持从任意 JSON 里找 mp4 直链。</view>
+  <view class="sheet-foot">
+    <view class="btn-ghost" bindtap="closeSheet">取消</view>
+    <view class="btn-main" bindtap="submit">保存</view>
+  </view>
+</view>

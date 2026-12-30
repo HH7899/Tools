@@ -1,0 +1,150 @@
+<view class="page">
+
+  <tool-head tool-id="guerrilla" kicker="临时邮箱" tname="云版收件箱" tdesc="云端中转，不用自己的域名，进入即分配地址" tchar="邮" tcolor="#4F46E5" />
+
+  <!-- 未创建 -->
+  <view class="card" wx:if="{{!has}}">
+    <view class="sec-title">临时地址 · 免费</view>
+    <view class="intro">点一下分配一个随机地址，1 小时内收验证码；收发都经云函数中转，不需要自己的域名或网站。</view>
+    <view class="err" wx:if="{{err}}">{{err}}</view>
+    <view class="btn-row">
+      <view class="btn btn-primary" bindtap="create" loading="{{loading}}">分配一个地址</view>
+    </view>
+    <view class="sec-tip">公共收件箱只用来接验证码，别收重要邮件；地址过期后重新分配即可。</view>
+  </view>
+
+  <!-- 当前地址 -->
+  <view class="card" wx:if="{{has}}">
+    <view class="sec-title">
+      当前地址
+      <text class="cd" wx:if="{{!expired}}">{{expireText}} 后失效</text>
+      <text class="cd cd-off" wx:else>已过期</text>
+    </view>
+    <view class="addr" bindtap="copyAddress">
+      <text class="addr-name">{{name}}</text>
+      <text class="addr-dom">@{{domain}}</text>
+    </view>
+    <view class="btn-row three">
+      <view class="mini" bindtap="create">换个地址</view>
+      <view class="mini" bindtap="openCustom">自定义前缀</view>
+      <view class="mini danger" bindtap="destroy">销毁</view>
+    </view>
+  </view>
+
+  <!-- 会话过期：历史邮件保留，可续用同一地址 -->
+  <view class="card" wx:if="{{has && expired}}">
+    <view class="expire-t">这个地址的会话到期了</view>
+    <view class="expire-s">免费服务商只保留约 1 小时。历史邮件都还在下面，点一下就能用同一个地址继续收信。</view>
+    <view class="btn btn-primary" bindtap="renew">重新开通这个地址</view>
+  </view>
+
+  <!-- 收件箱 -->
+  <view class="card" wx:if="{{has}}">
+    <view class="sec-title">
+      收件箱
+      <text class="badge">{{count}} 封</text>
+      <text class="refresh" bindtap="manualRefresh">{{refreshing ? '刷新中' : '刷新'}}</text>
+    </view>
+    <view class="err" wx:if="{{err}}">{{err}}</view>
+
+    <view class="mail" wx:for="{{mails}}" wx:key="id" data-id="{{item.id}}" bindtap="openMail">
+      <view class="avatar">邮</view>
+      <view class="mail-body">
+        <view class="mail-top">
+          <text class="mail-from">{{item.from}}</text>
+          <text class="mail-time">{{item.timeText}}</text>
+        </view>
+        <text class="mail-title">{{item.subject}}</text>
+        <text class="mail-desc">{{item.excerpt}}</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!mails.length}}">
+      <view class="empty-ico">✉</view>
+      <text class="empty-t">还没有收到邮件</text>
+      <text class="empty-s">保持这个页面，对方发信后 8 秒内自动出现</text>
+    </view>
+  </view>
+
+
+  <!-- 历史记录：用过的地址 + 收到的邮件 -->
+  <view class="card">
+    <view class="sec-title">
+      历史记录
+      <text class="badge">{{hist.length}} 个地址</text>
+    </view>
+
+    <view class="hist" wx:for="{{hist}}" wx:key="address">
+      <view class="hist-row" data-address="{{item.address}}" bindtap="toggleHist">
+        <view class="hist-main">
+          <view class="hist-top">
+            <text class="hist-addr">{{item.address}}</text>
+            <text class="hist-cur" wx:if="{{item.current}}">当前</text>
+          </view>
+          <view class="hist-sub">{{item.lastText}} 用过 · 收到 {{item.mailCount}} 封</view>
+          <text class="hist-latest" wx:if="{{item.latest}}">{{item.latest}}</text>
+        </view>
+        <text class="hist-arrow">{{histOpen === item.address ? '收起' : '展开'}}</text>
+      </view>
+
+      <view class="hist-actions">
+        <view class="hist-btn primary" data-address="{{item.address}}" bindtap="reuse">再次使用此邮箱</view>
+        <view class="hist-btn" data-address="{{item.address}}" bindtap="delHist">删除</view>
+      </view>
+
+      <view class="hist-mails" wx:if="{{histOpen === item.address}}">
+        <view class="hist-mail" wx:for="{{item.mails}}" wx:for-item="m" wx:key="id" data-address="{{item.address}}" data-id="{{m.id}}" bindtap="openHistMail">
+          <view class="hm-body">
+            <text class="hm-from">{{m.from || m.fromAddr}}</text>
+            <text class="hm-title">{{m.subject}}</text>
+            <text class="hm-desc">{{m.excerpt}}</text>
+          </view>
+          <text class="hm-time">{{m.timeText}}</text>
+        </view>
+        <view class="hm-empty" wx:if="{{!item.mails.length}}">这个地址还没收到过邮件</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!hist.length}}">
+      <view class="empty-ico">🗂</view>
+      <text class="empty-t">还没有历史记录</text>
+      <text class="empty-s">用过的地址和收到的邮件都会留在本机</text>
+    </view>
+  </view>
+
+  <view class="sec-tip" wx:if="{{has}}">地址约 1 小时有效，邮件同样只保留 1 小时；同一地址谁都能读，仅用于接验证码。</view>
+</view>
+
+<!-- 自定义前缀 -->
+<view class="mask" wx:if="{{showCustom}}" bindtap="closeCustom">
+  <view class="dialog" catchtap="noop">
+    <view class="dlg-title">自定义前缀</view>
+    <view class="dlg-input">
+      <input class="dlg-edit" value="{{customName}}" placeholder="小写字母或数字" placeholder-class="ph" maxlength="20" bindinput="onCustomInput" />
+      <text class="dlg-suffix">@{{domain || 'guerrillamail.com'}}</text>
+    </view>
+    <view class="dlg-actions">
+      <view class="dlg-btn cancel" bindtap="closeCustom">取消</view>
+      <view class="dlg-btn ok" bindtap="confirmCustom">创建</view>
+    </view>
+  </view>
+</view>
+
+<!-- 邮件正文 -->
+<view class="mask" wx:if="{{openMail}}" bindtap="closeMail">
+  <view class="sheet" catchtap="noop">
+    <view class="sheet-head">
+      <text class="sheet-title">{{openMail.subject}}</text>
+      <text class="sheet-close" bindtap="closeMail">关闭</text>
+    </view>
+    <view class="sheet-meta">
+      <text>{{openMail.fromName || openMail.fromAddr}}</text>
+      <text class="dot">·</text>
+      <text>{{openMail.timeText}}</text>
+    </view>
+    <view class="sheet-addr">收件人：{{openMail.toAddr || address}}</view>
+    <scroll-view scroll-y class="sheet-body">
+      <view class="sheet-line" wx:for="{{openText}}" wx:key="*this">{{item}}</view>
+    </scroll-view>
+  </view>
+</view>

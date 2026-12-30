@@ -1,0 +1,81 @@
+<view class="mp-back" style="top:{{statusBarHeight}}px" bindtap="goBack">
+  <view class="mp-back-ico">‹</view>
+</view>
+<view class="wrap">
+  <view class="nav" style="height:{{headerHeight}}px">
+    <view style="height:{{statusBarHeight}}px"></view>
+    <view class="nav-title" style="height:{{navBarHeight}}px">临时邮箱mail</view>
+  </view>
+  <view style="height:{{headerHeight}}px"></view>
+
+  <view class="tip">
+    <text class="tip-ico">ⓘ</text>
+    <text class="tip-text">仅显示最近使用的 100 条记录，长按可删除记录</text>
+    <text class="tip-close" bindtap="hideTip">✕</text>
+  </view>
+
+  <view class="searchbar">
+    <view class="search-box">
+      <text class="s-ico">⌕</text>
+      <input
+        class="s-input"
+        value="{{keyword}}"
+        placeholder="搜索用过的邮箱账号"
+        placeholder-class="ph"
+        bindinput="onSearch"
+      />
+    </view>
+    <view class="s-btn">搜索</view>
+  </view>
+
+  <view class="chips">
+    <view
+      class="chip {{filter === item.key ? 'on' : ''}}"
+      wx:for="{{filters}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="pickFilter"
+    >{{item.label}}</view>
+    <view class="chip-add" bindtap="goHome">＋</view>
+  </view>
+
+  <view class="list">
+    <view
+      class="rec"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-address="{{item.address}}"
+      bindlongpress="onLongPress"
+    >
+      <view class="rec-left">
+        <text class="rec-date">{{item.md}}</text>
+        <text class="rec-time">{{item.hm}}</text>
+        <view class="rec-badge" wx:if="{{!item.expired}}">过期提醒</view>
+      </view>
+      <view class="rec-main">
+        <view class="rec-top">
+          <view class="tag">{{item.typeLabel}}<text class="tag-plus">＋</text></view>
+        </view>
+        <view class="rec-addr">
+          <text class="rec-name">{{item.name}}</text>
+          <text class="rec-dom">@{{item.domain}}</text>
+        </view>
+        <view class="rec-status">
+          <view class="dot {{item.expired ? 'off' : ''}}"></view>
+          <text class="{{item.expired ? 'dead' : 'alive'}}">{{item.expired ? '该邮箱已失效' : item.remain}}</text>
+        </view>
+      </view>
+      <view class="rec-actions">
+        <view class="btn" data-address="{{item.address}}" catchtap="copy">复制</view>
+        <view class="btn" data-address="{{item.address}}" catchtap="use">使用</view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{list.length === 0}}">
+      <view class="empty-ico"></view>
+      <text>暂无历史记录</text>
+    </view>
+  </view>
+</view>
+
+<mailpro-tab selected="0" />

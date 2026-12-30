@@ -1,0 +1,86 @@
+<view class="page">
+
+  <tool-head tool-id="tempMail" kicker="临时邮箱" tname="24mail 收件箱" tdesc="进入即分配地址，验证码直接复制" tchar="邮" tcolor="#0EA5A4" />
+
+  <!-- 未创建：服务说明 -->
+  <view class="card" wx:if="{{!has}}">
+    <view class="provider-head">
+      <view class="provider-badge">24mail</view>
+      <view class="provider-tag">{{provider.tag}}</view>
+    </view>
+    <view class="provider-desc">{{provider.desc}}</view>
+    <view class="provider-meta">
+      <text>保留 {{provider.retention}}</text>
+      <text class="dot">·</text>
+      <text>{{provider.privacy}}</text>
+    </view>
+    <view class="btn-row">
+      <view class="btn btn-primary" bindtap="create" loading="{{loading}}">生成临时邮箱</view>
+    </view>
+    <view class="sec-tip">公共收件箱只用来收验证码，不要收重要邮件。若真机提示域名未放行：点右上角 “…” → 开发调试 → 打开调试后重进本页即可收信。</view>
+  </view>
+
+  <!-- 当前邮箱 -->
+  <view class="card" wx:if="{{has}}">
+    <view class="sec-title">
+      当前邮箱
+      <text class="provider-mini">{{providerName}}</text>
+      <text class="countdown">{{countdownText}}</text>
+    </view>
+    <view class="mail-address" selectable="true">{{address}}</view>
+    <view class="btn-row">
+      <view class="btn btn-primary" bindtap="copy">复制地址</view>
+      <view class="btn btn-ghost" bindtap="newAddress">换新地址</view>
+      <view class="btn btn-ghost danger" bindtap="destroy">销毁</view>
+    </view>
+    <view class="sec-tip">到期自动失效；同一地址任何人输入都能收到，仅用于一次性验证码。</view>
+  </view>
+
+  <!-- 收件箱 -->
+  <view class="card" wx:if="{{has}}">
+    <view class="sec-head">
+      <view class="sec-title no-margin">收件箱（{{messages.length}}）</view>
+      <view class="head-ops">
+        <view class="auto-switch {{autoOn ? 'on' : ''}}" bindtap="toggleAuto">
+          <view class="auto-dot"></view>
+          <text>{{autoOn ? '自动收信' : '已暂停'}}</text>
+        </view>
+        <view class="refresh-btn {{refreshing ? 'on' : ''}}" bindtap="refresh">↻ {{refreshing ? '刷新中' : '刷新'}}</view>
+      </view>
+    </view>
+    <view class="refresh-time">上次刷新：{{lastRefresh || '尚未刷新'}}</view>
+
+    <view wx:if="{{messages.length === 0}}" class="hint">暂无邮件。把本页开着，等对方发信后会自动出现。</view>
+
+    <view
+      wx:for="{{messages}}"
+      wx:key="id"
+      class="mail-item {{detailId === item.id ? 'open' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="openMail"
+    >
+      <view class="mail-subject">{{item.subject}}</view>
+      <view class="mail-meta">
+        <text class="mail-from">{{item.fromName || item.fromAddress || '未知发件人'}}</text>
+        <text class="mail-date">{{item.date}}</text>
+      </view>
+      <view wx:if="{{detailId !== item.id && item.intro}}" class="mail-intro">{{item.intro}}</view>
+
+      <view class="mail-body" wx:if="{{detailId === item.id && detail}}">
+        <view class="mail-field">发件人：{{detail.fromAddress || detail.fromName || '未知'}}</view>
+        <view class="mail-field">时间：{{detail.date || '未知'}}</view>
+        <view wx:if="{{code}}" class="code-box">
+          <text class="code-label">识别到验证码</text>
+          <text class="code-val">{{code}}</text>
+          <view class="code-copy" catchtap="copyCode">复制</view>
+        </view>
+        <view class="output" selectable="true">{{detail.text || '(该邮件没有可读的纯文本内容)'}}</view>
+        <view class="mail-ops">
+          <view class="btn-mini" catchtap="copyText">复制全文</view>
+          <view class="btn-mini danger" catchtap="delMail" data-id="{{item.id}}">删除这封</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

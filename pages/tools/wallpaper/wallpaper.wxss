@@ -1,0 +1,178 @@
+.wp {
+  min-height: 100vh;
+  padding: 22rpx 24rpx calc(60rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+/* 顶栏 */
+.wp-bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18rpx;
+}
+.wp-back {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #ECEEF1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #1C2533;
+  margin-right: 16rpx;
+}
+.wp-title {
+  flex: 1;
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #1B2532;
+}
+.wp-bar-right {
+  font-size: 26rpx;
+  color: #F26500;
+  padding: 10rpx 20rpx;
+}
+
+/* 网格 */
+.wp-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+.wp-cat,
+.wp-item {
+  position: relative;
+  width: calc((100% - 32rpx) / 3);
+  margin: 0 16rpx 16rpx 0;
+  border-radius: 24rpx;
+  overflow: hidden;
+  background: #ECECEC;
+}
+.wp-grid.two .wp-item {
+  width: calc((100% - 20rpx) / 2);
+  margin-right: 20rpx;
+  margin-bottom: 20rpx;
+}
+.wp-cat:nth-child(3n),
+.wp-item:nth-child(3n) {
+  margin-right: 0;
+}
+.wp-grid.two .wp-item:nth-child(2n) {
+  margin-right: 0;
+}
+
+/* 一级分类卡 */
+.wp-cat {
+  height: 260rpx;
+}
+.wp-cat-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.wp-cat-cover.ph {
+  color: #FFFFFF;
+  font-size: 40rpx;
+  font-weight: 800;
+}
+.wp-cat-cover.entry {
+  background: #ECECEC;
+  color: #5B6472;
+  font-size: 44rpx;
+}
+.wp-cat-mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(0, 0, 0, 0.45));
+}
+.wp-cat-name {
+  position: absolute;
+  left: 18rpx;
+  bottom: 16rpx;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+/* 二级 / 收藏历史条目 */
+.wp-item {
+  height: 250rpx;
+}
+.wp-item-img {
+  width: 100%;
+  height: 100%;
+}
+
+/* 子标签 */
+.wp-tabs {
+  display: flex;
+  margin: 0 0 18rpx 4rpx;
+}
+.wp-tab {
+  padding: 8rpx 4rpx;
+  font-size: 28rpx;
+  color: #8B929E;
+  font-weight: 500;
+}
+.wp-tab.on {
+  color: #1B2532;
+  font-weight: 700;
+  border-bottom: 4rpx solid #FF6B00;
+}
+
+.wp-hint {
+  text-align: center;
+  color: #8A909A;
+  font-size: 25rpx;
+  padding: 30rpx 0;
+}
+
+/* 全屏预览 */
+.wp-mask {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 999;
+}
+.wp-preview {
+  width: 100%;
+  height: 100%;
+}
+.preview-back {
+  position: absolute;
+  top: 32rpx;
+  left: 28rpx;
+  background: rgba(0, 0, 0, 0.35);
+  color: #FFFFFF;
+  z-index: 2;
+}
+.wp-rail {
+  position: absolute;
+  right: 28rpx;
+  bottom: 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+.wp-rail-btn {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+.rail-glyph {
+  color: #FFFFFF;
+  font-size: 38rpx;
+}
+.rail-glyph.on {
+  color: #FF5A5A;
+}

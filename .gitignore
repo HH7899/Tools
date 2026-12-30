@@ -1,0 +1,25 @@
+# ---- 小程序 / 云函数依赖（换机重新安装）----
+node_modules/
+miniprogram_npm/
+cloudfunctions/*/node_modules/
+
+# ---- 构建产物与临时文件 ----
+dist/
+*.log
+*.tmp
+docwork/
+
+# ---- 文档中间产物（不进版本库）----
+*.docx
+*.pdf
+
+# ---- IDE ----
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db

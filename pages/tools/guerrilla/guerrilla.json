@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "临时邮箱",
+  "usingComponents": {
+    "tool-head": "/components/tool-head/tool-head"
+  }
+}

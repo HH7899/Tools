@@ -1,0 +1,55 @@
+<view class="page qr-page">
+
+  <view class="card">
+    <view class="sec-title">文字 / 链接转二维码</view>
+    <textarea
+      class="textarea qr-in"
+      value="{{text}}"
+      placeholder="粘一个链接，或写一段文字"
+      placeholder-class="ph"
+      maxlength="800"
+      bindinput="onText"
+    />
+    <view class="btn-row">
+      <view class="btn btn-gray" bindtap="paste">粘贴</view>
+      <view class="btn btn-gray" bindtap="clear">清空</view>
+      <view class="btn btn-primary" bindtap="make">生成</view>
+    </view>
+    <view class="qr-err" wx:if="{{err}}">{{err}}</view>
+  </view>
+
+  <view class="card qr-show" wx:if="{{img}}">
+    <image class="qr-img" src="{{img}}" mode="aspectFit" bindtap="preview"></image>
+    <view class="qr-tip">长按图片也能直接保存</view>
+    <view class="btn-row">
+      <view class="btn btn-gray" bindtap="copyImg">复制图片链接</view>
+      <view class="btn btn-primary" bindtap="save">{{saving ? '保存中…' : '存相册'}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">识别二维码</view>
+    <view class="btn-row">
+      <view class="btn btn-primary" bindtap="scan">扫一扫</view>
+      <view class="btn btn-gray" bindtap="pickAlbum">{{busy ? '识别中…' : '相册选图识别'}}</view>
+    </view>
+    <view class="qr-decode" wx:if="{{decodeText}}">
+      <view class="qr-decode-text">{{decodeText}}</view>
+      <view class="btn-row">
+        <view class="btn btn-gray" bindtap="copyText">复制内容</view>
+        <view class="btn btn-gray" bindtap="openText">打开链接</view>
+        <view class="btn btn-gray" bindtap="clearDecode">清除</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">说明</view>
+    <view class="qr-note">· 生成走 qrserver 公开接口，不用登录也不用 Key。</view>
+    <view class="qr-note">· 相册选图在本地识别，图片不上传服务器。</view>
+    <view class="qr-note">· 文字越长码点越密，扫不出来就缩短一点内容。</view>
+  </view>
+
+  <canvas type="2d" id="qrCanvas" class="qr-canvas"></canvas>
+
+</view>

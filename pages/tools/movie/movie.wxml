@@ -1,0 +1,80 @@
+<view class="page">
+  <tool-head tool-id="dbxys" kicker="影视搜索" tname="搜片 · 选集 · 站内播放" tdesc="片单来自 DBXYS，点开就能在小程序里看" tchar="影" tcolor="#F43F5E" />
+
+  <!-- 搜索 -->
+  <view class="card mv-search">
+    <view class="mv-input-wrap">
+      <input class="mv-input" value="{{wd}}" placeholder="搜片名、剧名、动漫…" placeholder-class="mv-ph"
+             confirm-type="search" bindinput="onInput" bindconfirm="doSearch" />
+      <view wx:if="{{wd}}" class="mv-clear" bindtap="clearWd">×</view>
+    </view>
+    <view class="mv-search-btn {{loading ? 'busy' : ''}}" bindtap="doSearch">{{loading ? '搜索中' : '搜索'}}</view>
+  </view>
+
+  <!-- 分类 -->
+  <scroll-view class="mv-tabs" scroll-x enable-flex show-scrollbar="{{false}}">
+    <view wx:for="{{cats}}" wx:key="tid" class="mv-tab {{tid === item.tid && !keyword ? 'on' : ''}}"
+          data-tid="{{item.tid}}" bindtap="switchCat">{{item.name}}</view>
+  </scroll-view>
+
+  <!-- 列表 -->
+  <view wx:if="{{loading && !list.length}}" class="card mv-tip">正在拉片单…</view>
+  <view wx:elif="{{err}}" class="card mv-tip mv-err">{{err}}</view>
+  <view wx:elif="{{!list.length}}" class="card mv-tip">没找到相关影片，换个片名试试。</view>
+
+  <view wx:else class="mv-grid">
+    <view wx:for="{{list}}" wx:key="id" class="mv-item" data-id="{{item.id}}" bindtap="openDetail">
+      <view class="mv-poster">
+        <image wx:if="{{item.pic}}" class="mv-pic" src="{{item.pic}}" mode="aspectFill" lazy-load data-i="{{index}}" binderror="onImgErr"></image>
+        <view wx:else class="mv-pic mv-pic-ph">{{item.char}}</view>
+        <view wx:if="{{item.remarks}}" class="mv-badge">{{item.remarks}}</view>
+      </view>
+      <view class="mv-name">{{item.name}}</view>
+      <view class="mv-sub">{{item.year || item.area || item.cls}}</view>
+    </view>
+  </view>
+
+  <view wx:if="{{list.length && !keyword}}" class="mv-more" bindtap="loadMore">{{loading ? '加载中…' : '换一批'}}</view>
+
+  <!-- 详情 -->
+  <view wx:if="{{detail}}" class="mv-mask" catchtap="closeDetail" catchtouchmove="noop">
+    <view class="mv-sheet" catchtap="noop">
+      <view class="mv-sheet-head">
+        <image wx:if="{{detail.pic}}" class="mv-sheet-pic" src="{{detail.pic}}" mode="aspectFill"></image>
+        <view class="mv-sheet-main">
+          <view class="mv-sheet-name">{{detail.name}}</view>
+          <view class="mv-sheet-desc">{{detail.desc || '暂无简介'}}</view>
+        </view>
+        <view class="mv-close" catchtap="closeDetail">×</view>
+      </view>
+
+      <scroll-view class="mv-eps" scroll-y wx:if="{{detail.routes.length}}">
+        <view wx:if="{{detail.routes.length > 1}}" class="mv-routes">
+          <view wx:for="{{detail.routes}}" wx:key="sid" class="mv-route {{routeIdx === index ? 'on' : ''}}"
+                data-index="{{index}}" bindtap="switchRoute">{{index === 0 ? '线路一' : '线路' + (index + 1)}}</view>
+        </view>
+        <view class="mv-ep-list">
+          <view wx:for="{{detail.routes[routeIdx].eps}}" wx:key="nid"
+                class="mv-ep {{playNid === item.nid ? 'on' : ''}}"
+                data-nid="{{item.nid}}" data-sid="{{item.sid}}" bindtap="playEp">{{item.name}}</view>
+        </view>
+      </scroll-view>
+      <view wx:else class="mv-tip">这部暂时没有可播片源。</view>
+      <view class="mv-copy" bindtap="copyPage">复制片源页链接</view>
+    </view>
+  </view>
+
+  <!-- 播放 -->
+  <view wx:if="{{playing}}" class="mv-player" catchtouchmove="noop">
+    <video class="mv-video" id="vd" src="{{videoUrl}}" autoplay show-center-play-btn
+           enable-play-gesture object-fit="contain" binderror="videoError"></video>
+    <view class="mv-player-bar">
+      <view class="mv-player-name">{{playName}}</view>
+      <view class="mv-player-btns">
+        <view class="mv-pbtn" bindtap="copyVideo">复制直链</view>
+        <view class="mv-pbtn primary" bindtap="closePlayer">关闭</view>
+      </view>
+    </view>
+    <view wx:if="{{playErr}}" class="mv-player-err">{{playErr}}</view>
+  </view>
+</view>

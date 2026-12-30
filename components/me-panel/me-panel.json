@@ -1,0 +1,6 @@
+{
+  "component": true,
+  "usingComponents": {
+    "user-panel": "/components/user-panel/user-panel"
+  }
+}
