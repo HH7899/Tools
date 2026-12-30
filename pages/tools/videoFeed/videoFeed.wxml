@@ -62,8 +62,8 @@
   <!-- 取源中 / 没出片时的提示，别让用户对着一块黑屏 -->
   <view wx:if="{{!list.length}}" class="feed-empty">
     <view class="fe-ico">{{loadingMore ? '◌' : '▷'}}</view>
-    <view class="fe-title">{{loadingMore ? '正在取片源…' : '这个分类没出片'}}</view>
-    <view class="fe-sub">{{loadingMore ? '第一次取源要等几秒，别退出' : (listTip || '点右下角「分类」，换一个分类试试')}}</view>
+    <view class="fe-title">{{loadingMore ? '正在取片源…' : '这个片源没出片'}}</view>
+    <view class="fe-sub">{{loadingMore ? '第一次取源要等几秒，别退出' : (listTip || '点右下角接口按钮，换一个试试')}}</view>
   </view>
 
   <!-- 右侧只留三个图标按钮：循环/顺序切换、静音、切换接口（不显示文字） -->
@@ -91,7 +91,6 @@
 <!-- 右侧抽屉（对齐计算器 HomeScreen DrawerCategory：分类 + 接口源，分组 chips 过滤） -->
 <view wx:if="{{panel && stage === 'list'}}" class="drawer">
   <view class="drawer-head">
-    <view class="drawer-title">分类</view>
     <view class="drawer-back" bindtap="closePanel">‹</view>
   </view>
 

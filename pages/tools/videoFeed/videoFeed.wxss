@@ -628,7 +628,7 @@ page {
   bottom: 0;
   width: 580rpx;
   z-index: 21;
-  background: #262626;
+  background: #1f1f1f;
   padding: 0;
   box-sizing: border-box;
   display: flex;
@@ -639,8 +639,8 @@ page {
   flex: none;
   display: flex;
   align-items: center;
-  height: 120rpx;
-  padding: 24rpx 32rpx 0;
+  height: 104rpx;
+  padding: 20rpx 28rpx 0;
   box-sizing: border-box;
 }
 
@@ -652,14 +652,16 @@ page {
 }
 
 .drawer-back {
-  width: 56rpx;
-  height: 56rpx;
+  width: 64rpx;
+  height: 64rpx;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 40rpx;
+  font-size: 44rpx;
   line-height: 1;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.10);
 }
 
 .drawer-body {
@@ -671,8 +673,8 @@ page {
 }
 
 .drawer-card {
-  background: #333333;
-  border-radius: 28rpx;
+  background: #2c2c2c;
+  border-radius: 24rpx;
   padding: 28rpx;
 }
 
@@ -712,8 +714,8 @@ page {
 .chip {
   display: inline-block;
   margin-right: 16rpx;
-  padding: 12rpx 20rpx;
-  border-radius: 16rpx;
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
   background: rgba(255, 255, 255, 0.10);
   color: rgba(255, 255, 255, 0.8);
   font-size: 22rpx;
@@ -744,7 +746,7 @@ page {
 .cell-name {
   width: 100%;
   padding: 18rpx 6rpx;
-  border-radius: 20rpx;
+  border-radius: 18rpx;
   text-align: center;
   color: rgba(255, 255, 255, 0.75);
   font-size: 20rpx;
@@ -752,11 +754,12 @@ page {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .cell.on .cell-name {
-  background: rgba(255, 255, 255, 0.22);
-  color: #fff;
+  background: #fff;
+  color: #111111;
   font-weight: 600;
 }
 

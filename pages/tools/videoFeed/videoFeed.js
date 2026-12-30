@@ -294,6 +294,7 @@ Page({
       this.tried = {}
       this.pageNo = 0
       this.hasMore = true
+      this._shuffled = null
       this.stopAll()
       this.setData({ list: [], cur: 0, playing: true, ready: false, page: 0, hasMore: true, listTip: '', badTip: '' })
     }
@@ -316,9 +317,18 @@ Page({
     if (pool.length) {
       let picked = []
       if (catMode) {
-        // 固化片单按序分页：不随机、不重复，取尽即止，不再走公开源兜底
+        // 固化片单整体打乱后分页：不重复，取尽即止，不再走公开源兜底
+        let deck = this._shuffled
+        if (!deck) {
+          deck = pool.slice()
+          for (let i = deck.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1))
+            const t = deck[i]; deck[i] = deck[j]; deck[j] = t
+          }
+          this._shuffled = deck
+        }
         const start = this.pageNo * PAGE_SIZE
-        const slice = pool.slice(start, start + PAGE_SIZE)
+        const slice = deck.slice(start, start + PAGE_SIZE)
         const used = this.seen || {}
         slice.forEach(function (it) {
           const u = it.url
@@ -361,7 +371,7 @@ Page({
           cur: reset ? 0 : this.data.cur,
           playing: true,
           hasMore: copy.length > 0,
-          listTip: picked.length ? '' : '该分类暂无片源'
+          listTip: picked.length ? '' : '该接口暂无片源'
         })
         unlock()
         return
@@ -593,7 +603,7 @@ Page({
     this.badCount = (this.badCount || 0) + 1
     const total = this.data.list.length
     if (this.badCount >= 3 || total <= 1) {
-      this.setData({ badTip: '这个分类的片源加载不出来，点右侧接口按钮换一个' })
+      this.setData({ badTip: '这个接口的片源加载不出来，点右侧接口按钮换一个' })
       return
     }
     this.setData({ listTip: tip })
