@@ -1,30 +1,10 @@
 /**
  * 首页工具架
  * --------------------------------------------------------
- * 首页平铺：临时邮箱（24mail）、临时邮箱Pro、临时邮箱·云、视频去水印、白描取字、图片编辑器、影视搜索。
- * 短视频（videoFeed）不在首页出现：视频去水印页双击「待识别」进入。
+ * 首页平铺，按模块中文名拼音首字母排序；短视频（videoFeed）不在首页出现：
+ * 视频去水印页双击「待识别」进入。
  */
 const SHELF = [
-  {
-    id: 'mailbox',
-    name: '临时邮箱',
-    char: '邮',
-    color: '#FF7A1A',
-    color2: '#FFA45C',
-    desc: '24mail / Pro / 云版 · 进入即分配地址 · 验证码直取',
-    keys: '邮箱 临时 一次性 收信 验证码 mail 24mail pro 云版 guerrilla',
-    route: '/pages/tools/mailbox/mailbox'
-  },
-  {
-    id: 'videoParse',
-    name: '视频去水印',
-    char: '水',
-    color: '#16A34A',
-    color2: '#4ADE80',
-    desc: '抖音 · 快手 · 小红书 · B站，粘贴链接拿原片',
-    keys: '去水印 无水印 下载 抖音 快手 小红书 b站 视频 parse',
-    route: '/pages/tools/videoParse/videoParse'
-  },
   {
     id: 'baimiao',
     name: '白描取字',
@@ -34,16 +14,6 @@ const SHELF = [
     desc: '图片转文字 · 拍照选图直接在站内取字',
     keys: '白描 ocr 文字识别 图片取字 扫描 baimiao',
     route: '/pages/tools/ocr/ocr'
-  },
-  {
-    id: 'imageEditor',
-    name: '图片编辑器',
-    char: '图',
-    color: '#8B5CF6',
-    color2: '#C4B5FD',
-    desc: '换底色 · 裁剪尺寸 · 压缩体积',
-    keys: '图片 修图 换底色 证件照 裁剪 尺寸 压缩 体积 image',
-    route: '/pages/tools/imageEditor/imageEditor'
   },
   {
     id: 'wallpaper',
@@ -66,6 +36,36 @@ const SHELF = [
     route: '/pages/tools/qrcode/qrcode'
   },
   {
+    id: 'mailbox',
+    name: '临时邮箱',
+    char: '邮',
+    color: '#FF7A1A',
+    color2: '#FFA45C',
+    desc: '24mail / Pro / 云版 · 进入即分配地址 · 验证码直取',
+    keys: '邮箱 临时 一次性 收信 验证码 mail 24mail pro 云版 guerrilla',
+    route: '/pages/tools/mailbox/mailbox'
+  },
+  {
+    id: 'videoParse',
+    name: '视频去水印',
+    char: '水',
+    color: '#16A34A',
+    color2: '#4ADE80',
+    desc: '抖音 · 快手 · 小红书 · B站，粘贴链接拿原片',
+    keys: '去水印 无水印 下载 抖音 快手 小红书 b站 视频 parse',
+    route: '/pages/tools/videoParse/videoParse'
+  },
+  {
+    id: 'imageEditor',
+    name: '图片编辑器',
+    char: '图',
+    color: '#8B5CF6',
+    color2: '#C4B5FD',
+    desc: '换底色 · 裁剪尺寸 · 压缩体积',
+    keys: '图片 修图 换底色 证件照 裁剪 尺寸 压缩 体积 image',
+    route: '/pages/tools/imageEditor/imageEditor'
+  },
+  {
     id: 'dbxys',
     name: '影视搜索',
     char: '影',
@@ -85,7 +85,7 @@ const SHELF = [
     keys: '视频 短视频 播放 抖音 刷 feed video',
     route: '/pages/tools/videoFeed/videoFeed',
     hidden: true
-  },
+  }
 ]
 
 function visible() {

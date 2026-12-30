@@ -112,7 +112,7 @@ Page({
     })
     this.refreshDrawer()
     try { wx.removeStorageSync(KEY_LIST) } catch (e) {}
-    // 先静默跟一次云端源配置，同时直接加载首批片单
+    // 读取本机源配置，同时直接加载首批片单
     this.pullCloud()
     this.loadBatch(true)
   },
@@ -204,7 +204,7 @@ Page({
     if (src) this.playSource(src)
   },
 
-  /* ---------- 云端同步：云端存整份，本地只是缓存 ---------- */
+  /* ---------- 本机源配置读取（纯本地，不再上云） ---------- */
   pullCloud() {
     const self = this
     if (this.syncing) return Promise.resolve(null)
@@ -227,12 +227,7 @@ Page({
   },
 
   pushCloud(arr) {
-    const self = this
-    store
-      .push(arr)
-      .catch(function () {
-        // 云端暂时不通就只留本地，下次进页面会再对一次
-      })
+    store.push(arr).catch(function () {})
   },
 
   /* ---------- 当前条目 / 片源 ---------- */

@@ -1,5 +1,4 @@
 const shelf = require('../../utils/shelf.js')
-const session = require('../../utils/session.js')
 
 const SUGGESTS = ['邮箱', '视频']
 
@@ -16,14 +15,6 @@ Page({
     this.applyNav()
     this.refresh()
     this.checkPrivacy()
-    this.boot()
-  },
-
-  /* 静默登录只用来点亮抽屉里的账号卡，不影响首页内容 */
-  boot() {
-    if (this._booted) return
-    this._booted = true
-    session.ensure().catch(function () {})
   },
 
   applyNav() {
@@ -50,7 +41,6 @@ Page({
   onShow() {
     this.applyNav()
     this.refresh()
-    this.boot()
   },
 
   refresh() {

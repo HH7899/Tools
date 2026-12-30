@@ -1,20 +1,13 @@
 /**
- * 短视频「播放源」接口列表的存取
+ * 短视频「播放源」接口列表的存取（纯本机本地存储）
  * --------------------------------------------------------
- * 云端（云存储 feedSources/<openid>.txt）存整份，本地只做缓存：
- *  - 进页面 / 打开面板：pull 一次，云端整份拉回本地
- *  - 新建、编辑、删除：先落本地，再把整份推上去备份
+ *  - 进页面：从本机缓存读内置预设之外的运行态
+ *  - 新建、编辑、删除：只落本机，不再上云备份
  *  - 本地默认没有任何接口，只有内建的「示例片源」
- * 用云存储而不是云数据库：不用建集合、不用装依赖，换手机同一个微信就能恢复。
  */
-const cloudStore = require('./cloudStore.js')
-const account = require('./account.js')
-const session = require('./session.js')
-
 const KEY_SOURCES = 'videoFeedSources'
 // 换个 key，老版本存下的「当前接口」不再沿用，默认回到示例片源
 const KEY_ACTIVE = 'videoFeedActiveV2'
-const DIR = 'feedSources/'
 
 const DEMO_ID = 'demo'
 const DEMO = [
@@ -81,47 +74,15 @@ function saveActive(id) {
   } catch (e) {}
 }
 
-/* 拿 openid：本机有就用，没有就走一次静默登录 */
-function openid() {
-  const acc = account.get()
-  if (acc && acc.openid) return Promise.resolve(acc.openid)
-  return session.ensure().then(function () {
-    const a = account.get()
-    return (a && a.openid) || ''
-  })
-}
-
-function cloudPath(id) {
-  return DIR + String(id || '') + '.txt'
-}
-
+/* 纯本机：没有云端可拉，直接返回本机缓存 */
 function pull() {
-  return openid().then(function (id) {
-    if (!id) return { ok: false, exists: false, sources: [] }
-    return cloudStore.readJSON(cloudPath(id)).then(function (data) {
-      if (!data || !Array.isArray(data.sources)) {
-        return { ok: true, exists: false, sources: [], updatedAt: 0 }
-      }
-      return {
-        ok: true,
-        exists: true,
-        sources: normalize(data.sources),
-        updatedAt: Number(data.updatedAt) || 0
-      }
-    })
-  })
+  return Promise.resolve({ ok: true, exists: false, sources: local(), updatedAt: 0 })
 }
 
+/* 纯本机：只落本机，不再上云 */
 function push(sources) {
-  return openid().then(function (id) {
-    if (!id) throw new Error('还没有登录，先点右上角登录一下')
-    const list = normalize(sources)
-    return cloudStore
-      .writeJSON(cloudPath(id), { sources: list, updatedAt: Date.now() })
-      .then(function () {
-        return { ok: true, count: list.length }
-      })
-  })
+  const list = saveLocal(sources)
+  return Promise.resolve({ ok: true, count: list.length })
 }
 
 module.exports = {

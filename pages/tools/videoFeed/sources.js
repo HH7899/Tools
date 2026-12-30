@@ -123,20 +123,12 @@ Page({
     this.setData({ sections: sections })
   },
 
-  // 每次增删改都：落本地 → 整份推云端备份
+  // 每次增删改都只落本机
   save(next, active) {
     const list = store.saveLocal(next)
     if (active !== undefined) store.saveActive(active)
     this.load()
-    const self = this
-    store
-      .push(list)
-      .then(function () {
-        wx.showToast({ title: '已备份到云端', icon: 'none' })
-      })
-      .catch(function () {
-        wx.showToast({ title: '云端备份失败，稍后再试', icon: 'none' })
-      })
+    store.push(list).catch(function () {})
   },
 
   /* ---------- 增删改 ---------- */
