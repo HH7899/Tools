@@ -13,14 +13,14 @@ function loadSources() {
   return feedPresets.merge(feedPresets.stripCustom(store.local()))
 }
 
-// 按 source 聚合成分组区块，组内保持原顺序；自定义组即使为空也保留展示
-function buildSections(arr) {
+// 按 source 聚合成分组区块，组内保持原顺序；默认全部折叠，展开状态记在 openSet
+function buildSections(arr, openSet) {
   return feedPresets.SOURCE_GROUPS.map(function (g) {
     const items = arr.filter(function (s) {
       const src = s.source || s.group || 'custom'
       return src === g.key
     })
-    return { key: g.key, name: g.name, count: items.length, items: items }
+    return { key: g.key, name: g.name, count: items.length, items: items, open: !!(openSet && openSet[g.key]) }
   }).filter(function (g) { return g.count > 0 || g.key === 'custom' })
 }
 
@@ -40,6 +40,7 @@ Page({
   },
 
   onLoad() {
+    this._openSet = {}
     this.load()
   },
 
@@ -82,12 +83,24 @@ Page({
     }
     this.setData({
       sources: arr,
-      sections: buildSections(arr),
+      sections: buildSections(arr, this._openSet),
       total: arr.length,
       okCount: ok,
       badCount: bad,
       activeId: active
     })
+  },
+
+  // 展开 / 收起分组
+  toggleSection(e) {
+    const key = e.currentTarget.dataset.key
+    this._openSet = this._openSet || {}
+    this._openSet[key] = !this._openSet[key]
+    const open = this._openSet[key]
+    const sections = this.data.sections.map(function (s) {
+      return s.key === key ? Object.assign({}, s, { open: open }) : s
+    })
+    this.setData({ sections: sections })
   },
 
   // 每次增删改都：落本地 → 整份推云端备份
@@ -191,17 +204,26 @@ Page({
   restore() {
     const self = this
     wx.showModal({
-      title: '清空自定义接口',
-      content: '只保留内置接口，当前已添加的自定义接口会全部删除；以后需要可再手动添加。',
-      confirmText: '清空',
-      confirmColor: '#FF4D4F',
+      title: '恢复默认接口',
+      content: '把内置预设补回列表（已有的不会重复，自定义接口保留）。',
       success(res) {
         if (!res.confirm) return
-        const arr = feedPresets.build()
-        let active = self.data.activeId
-        if (active && !feedPresets.isPreset(active)) active = (arr[0] && arr[0].id) || ''
-        self.save(arr, active)
-        wx.showToast({ title: '已恢复内置', icon: 'none' })
+        const arr = self.data.sources.slice()
+        const have = {}
+        for (let i = 0; i < arr.length; i++) {
+          have[arr[i].name + '|' + arr[i].url] = 1
+          have[arr[i].id] = 1
+        }
+        const presets = feedPresets.build()
+        let added = 0
+        for (let i = 0; i < presets.length; i++) {
+          const k = presets[i].name + '|' + presets[i].url
+          if (have[k] || have[presets[i].id]) continue
+          arr.push(presets[i])
+          added++
+        }
+        self.save(arr, self.data.activeId || (arr[0] && arr[0].id) || '')
+        wx.showToast({ title: added ? '补回 ' + added + ' 个' : '已是默认', icon: 'none' })
       }
     })
   },
@@ -253,7 +275,7 @@ Page({
             done++
             self.setData({
               sources: arr.slice(),
-              sections: buildSections(arr.slice()),
+              sections: buildSections(arr.slice(), self._openSet),
               okCount: arr.filter(function (x) { return x.state === 'ok' }).length,
               badCount: arr.filter(function (x) { return x.state === 'bad' }).length
             })

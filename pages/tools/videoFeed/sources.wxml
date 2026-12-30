@@ -9,8 +9,8 @@
     <view class="status-head">
       <view class="status-title">接口列表</view>
       <view class="status-ops">
-        <view class="btn-line" bindtap="restore">清空自定义</view>
-        <view class="btn-line" bindtap="add">＋ 添加</view>
+        <view class="btn-line" bindtap="restore">恢复默认</view>
+        <view class="btn-line primary" bindtap="add">添加</view>
         <view class="btn-line {{checking ? 'busy' : ''}}" bindtap="checkAll">{{checking ? '检测中…' : '检测'}}</view>
       </view>
     </view>
@@ -23,38 +23,41 @@
 
   <view class="empty" wx:if="{{sections.length === 0}}">
     <view class="empty-t">还没有接口</view>
-    <view class="empty-s">点右上角“添加”新建，或“清空自定义”回到全部内置</view>
+    <view class="empty-s">点右上角“添加”新建，或“恢复默认”回到全部内置接口</view>
   </view>
 
   <view class="group" wx:for="{{sections}}" wx:key="key" wx:for-item="sec">
-    <view class="group-head">
+    <view class="group-head" bindtap="toggleSection" data-key="{{sec.key}}">
       <text class="group-name">{{sec.name}}</text>
       <text class="group-count">{{sec.count}}</text>
+      <view class="group-arrow {{sec.open ? 'up' : ''}}"></view>
     </view>
 
-    <view class="group-empty" wx:if="{{sec.count === 0}}">暂无自定义接口，点“添加”新建</view>
+    <block wx:if="{{sec.open}}">
+      <view class="group-empty" wx:if="{{sec.count === 0}}">暂无接口，点“添加”新建</view>
 
-    <view
-      wx:for="{{sec.items}}"
-      wx:key="id"
-      wx:for-item="item"
-      class="row {{activeId === item.id ? 'on' : ''}}"
-    >
-      <view class="row-dot {{item.state === 'ok' ? 'ok' : (item.state === 'bad' ? 'bad' : '')}}"></view>
-      <view class="row-main" bindtap="use" data-id="{{item.id}}">
-        <view class="row-name">{{item.name}}</view>
-        <view class="row-url">{{item.url}}</view>
+      <view
+        wx:for="{{sec.items}}"
+        wx:key="id"
+        wx:for-item="item"
+        class="row {{activeId === item.id ? 'on' : ''}}"
+      >
+        <view class="row-dot {{item.state === 'ok' ? 'ok' : (item.state === 'bad' ? 'bad' : '')}}"></view>
+        <view class="row-main" bindtap="use" data-id="{{item.id}}">
+          <view class="row-name">{{item.name}}</view>
+          <view class="row-url">{{item.url}}</view>
+        </view>
+        <view class="row-btn" catchtap="copy" data-url="{{item.url}}">
+          <view class="ic-copy"></view>
+        </view>
+        <view class="row-btn" catchtap="edit" data-id="{{item.id}}">
+          <view class="ic-gear"></view>
+        </view>
+        <view class="row-btn danger" catchtap="del" data-id="{{item.id}}">
+          <view class="ic-trash"></view>
+        </view>
       </view>
-      <view class="row-btn" catchtap="copy" data-url="{{item.url}}">
-        <view class="ic-copy"></view>
-      </view>
-      <view class="row-btn" catchtap="edit" data-id="{{item.id}}">
-        <view class="ic-gear"></view>
-      </view>
-      <view class="row-btn danger" catchtap="del" data-id="{{item.id}}">
-        <view class="ic-trash"></view>
-      </view>
-    </view>
+    </block>
   </view>
 
   <view class="foot-tip">高亮行是当前在用接口；点条目即可切换。</view>
