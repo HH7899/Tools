@@ -134,8 +134,9 @@ function stripCustom(saved) {
   return out
 }
 
-// 管理页 / 面板里源分组的展示顺序与名称（oi1 为加密分类，不在源列表内）
+// 管理页 / 面板里源分组的展示顺序与名称（与播放页 chips 对齐，除「全部」外）
 const SOURCE_GROUPS = [
+  { key: 'oi1', name: 'OI1' },
   { key: 'oi2', name: 'OI2' },
   { key: 'kkx', name: '看看侠' },
   { key: 'sy', name: '赏颜悦色' },

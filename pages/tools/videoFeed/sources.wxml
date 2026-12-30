@@ -43,19 +43,22 @@
         class="row {{activeId === item.id ? 'on' : ''}}"
       >
         <view class="row-dot {{item.state === 'ok' ? 'ok' : (item.state === 'bad' ? 'bad' : '')}}"></view>
-        <view class="row-main" bindtap="use" data-id="{{item.id}}">
+        <view class="row-main" bindtap="{{item.mode === 'category' ? 'onPickCategory' : 'use'}}" data-id="{{item.id}}" data-cat="{{item.categoryId}}">
           <view class="row-name">{{item.name}}</view>
-          <view class="row-url">{{item.url}}</view>
+          <view class="row-url" wx:if="{{item.mode !== 'category'}}">{{item.url}}</view>
+          <view class="row-url" wx:else>分类片单</view>
         </view>
-        <view class="row-btn" catchtap="copy" data-url="{{item.url}}">
-          <view class="ic-copy"></view>
-        </view>
-        <view class="row-btn" catchtap="edit" data-id="{{item.id}}">
-          <view class="ic-gear"></view>
-        </view>
-        <view class="row-btn danger" catchtap="del" data-id="{{item.id}}">
-          <view class="ic-trash"></view>
-        </view>
+        <block wx:if="{{item.mode !== 'category'}}">
+          <view class="row-btn" catchtap="copy" data-url="{{item.url}}">
+            <view class="ic-copy"></view>
+          </view>
+          <view class="row-btn" catchtap="edit" data-id="{{item.id}}">
+            <view class="ic-gear"></view>
+          </view>
+          <view class="row-btn danger" catchtap="del" data-id="{{item.id}}">
+            <view class="ic-trash"></view>
+          </view>
+        </block>
       </view>
     </block>
   </view>

@@ -11,6 +11,7 @@ const KEY_LIST = 'videoFeedList'
 const KEY_LIKES = 'videoFeedLikes'
 const KEY_LOOP = 'videoFeedLoop'
 const KEY_MUTED = 'videoFeedMuted'
+const KEY_PICK_CAT = 'videoFeedPickCat'
 // 取不到片时自动换源，整轮最多试这么多个
 const MAX_FALLBACK = 6
 const store = require('../../../utils/feedSourceStore')
@@ -117,6 +118,13 @@ Page({
   },
 
   onShow() {
+    // 从接口管理页选了 OI1 分类：返回后切到对应分类
+    let pickCat = null
+    try { pickCat = wx.getStorageSync(KEY_PICK_CAT) } catch (e) {}
+    if (pickCat) {
+      try { wx.removeStorageSync(KEY_PICK_CAT) } catch (e) {}
+      this.pickCategory(Number(pickCat))
+    }
     // 从接口管理等二级页返回：复用已加载列表与当前位置，不重新拉取；
     // 若用户没手动暂停，恢复续播（对齐计算器 LifecycleAwarePlayer）。
     if (!this._restored) {

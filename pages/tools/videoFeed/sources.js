@@ -7,19 +7,39 @@
  */
 const feedPresets = require('../../../utils/feedPresets')
 const store = require('../../../utils/feedSourceStore')
+const oiCats = require('../../../utils/oiCategories.js')
 
 // 内置预设 + 本机保存项合并（与短视频页同一口径）；历史自定义不回流
 function loadSources() {
   return feedPresets.merge(feedPresets.stripCustom(store.local()))
 }
 
+// OI1 固化分类条目（只读，点击返回播放页切换到对应分类）
+function catEntries() {
+  return oiCats.CATEGORIES.map(function (c) {
+    return {
+      id: 'cat-' + c.id,
+      name: c.name,
+      mode: 'category',
+      source: 'oi1',
+      categoryId: c.id,
+      url: '',
+      kind: 'direct',
+      state: ''
+    }
+  })
+}
+
 // 按 source 聚合成分组区块，组内保持原顺序；默认全部折叠，展开状态记在 openSet
 function buildSections(arr, openSet) {
+  const cats = catEntries()
   return feedPresets.SOURCE_GROUPS.map(function (g) {
-    const items = arr.filter(function (s) {
-      const src = s.source || s.group || 'custom'
-      return src === g.key
-    })
+    const items = g.key === 'oi1'
+      ? cats
+      : arr.filter(function (s) {
+        const src = s.source || s.group || 'custom'
+        return src === g.key
+      })
     return { key: g.key, name: g.name, count: items.length, items: items, open: !!(openSet && openSet[g.key]) }
   }).filter(function (g) { return g.count > 0 || g.key === 'custom' })
 }
@@ -201,29 +221,27 @@ Page({
     wx.showToast({ title: '已设为当前接口', icon: 'none' })
   },
 
+  // OI1 分类：记下要切换的分类，返回播放页后套用
+  onPickCategory(e) {
+    const id = e.currentTarget.dataset.cat
+    try { wx.setStorageSync('videoFeedPickCat', Number(id)) } catch (err) {}
+    wx.navigateBack({ fail: function () {} })
+  },
+
   restore() {
     const self = this
     wx.showModal({
       title: '恢复默认接口',
-      content: '把内置预设补回列表（已有的不会重复，自定义接口保留）。',
+      content: '只保留内置接口，当前已添加的自定义接口会全部删除。',
+      confirmText: '清空',
+      confirmColor: '#FF4D4F',
       success(res) {
         if (!res.confirm) return
-        const arr = self.data.sources.slice()
-        const have = {}
-        for (let i = 0; i < arr.length; i++) {
-          have[arr[i].name + '|' + arr[i].url] = 1
-          have[arr[i].id] = 1
-        }
-        const presets = feedPresets.build()
-        let added = 0
-        for (let i = 0; i < presets.length; i++) {
-          const k = presets[i].name + '|' + presets[i].url
-          if (have[k] || have[presets[i].id]) continue
-          arr.push(presets[i])
-          added++
-        }
-        self.save(arr, self.data.activeId || (arr[0] && arr[0].id) || '')
-        wx.showToast({ title: added ? '补回 ' + added + ' 个' : '已是默认', icon: 'none' })
+        const arr = feedPresets.build()
+        let active = self.data.activeId
+        if (active && !feedPresets.isPreset(active)) active = (arr[0] && arr[0].id) || ''
+        self.save(arr, active)
+        wx.showToast({ title: '已恢复默认', icon: 'none' })
       }
     })
   },
