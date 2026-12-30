@@ -3,7 +3,7 @@ const session = require('./utils/session.js')
 
 App({
   globalData: {
-    logo: '/icon.png',
+    logo: '/小程序头像.png',
     appName: '工具收集箱',
     cloudReady: false,
     booted: null
