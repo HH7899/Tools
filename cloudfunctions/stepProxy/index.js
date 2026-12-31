@@ -288,7 +288,8 @@ async function stepUpload(appToken, userId, steps) {
     body: form
   })
   const j = parseJson(res.body)
-  if (j && j.code === 0) return
+  // 原 App：band_data 成功响应 code 为 1（与多数接口的 0 相反），message 为 success
+  if (j && (Number(j.code) === 1 || j.message === 'success')) return
   const msg = (j && j.message) || ('状态码 ' + res.status)
   throw new Error('提交步数失败：' + msg)
 }
