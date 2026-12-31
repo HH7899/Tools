@@ -30,12 +30,26 @@
   </view>
 
   <view class="card">
-    <view class="sec-title">使用说明</view>
+    <view class="sec-title">使用前的准备</view>
+    <view class="prep-item">
+      <view class="prep-no">1</view>
+      <view class="prep-text">下载并安装「Zepp Life」（小米运动健康）APP</view>
+    </view>
+    <view class="prep-item">
+      <view class="prep-no">2</view>
+      <view class="prep-text">打开 Zepp Life，完成注册并登录账号</view>
+    </view>
+    <view class="prep-item">
+      <view class="prep-no">3</view>
+      <view class="prep-text">在 Zepp Life 内绑定微信，步数才会同步到微信运动</view>
+    </view>
+
+    <view class="note-divider"></view>
+
     <view class="step-note">· 账号自动识别：含 @ 按邮箱登录，否则按手机号（+86）登录。</view>
     <view class="step-note">· 步数可填固定值，也可填「最小 最大」（空格分隔）随机取一段，建议 2 万步以内。</view>
-    <view class="step-note">· 首次使用前，请先在 Zepp Life / 小米运动健康里绑定微信、QQ 或支付宝运动。</view>
-    <view class="step-note">· 账号密码仅经云端函数中转，不在本地之外留存；令牌由接口返回。</view>
-    <view class="step-note warn">· 风险：刷步数可能违反运动平台规则，存在被限流或封号风险，后果自负。</view>
+    <view class="step-note">· 账号密码仅经云端函数中转，不在本地之外留存，令牌由接口返回。</view>
+    <view class="step-note warn">· 刷步数可能违反运动平台规则，存在被限流或封号风险，后果自负。</view>
   </view>
 
 </view>
