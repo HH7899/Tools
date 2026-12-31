@@ -23,6 +23,7 @@
         "mailpro/stats/stats",
         "mailpro/mail/detail",
         "qrcode/qrcode",
+        "step/step",
         "about/about"
       ]
     }

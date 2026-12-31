@@ -1,0 +1,9 @@
+{
+  "name": "stepProxy",
+  "version": "1.0.0",
+  "description": "Zepp 虚拟手环刷步数中转：登录换令牌、绑虚拟手环、上传伪造步数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

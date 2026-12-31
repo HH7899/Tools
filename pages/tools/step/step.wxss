@@ -1,0 +1,47 @@
+.step-page {
+  padding-top: 14rpx;
+}
+
+.field {
+  margin-bottom: 22rpx;
+}
+
+.field:last-of-type {
+  margin-bottom: 0;
+}
+
+.field-label {
+  color: #5B6472;
+  font-size: 25rpx;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+}
+
+.field .input-box {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.step-err {
+  margin-top: 14rpx;
+  font-size: 23rpx;
+  line-height: 1.7;
+  color: #E4572E;
+}
+
+.step-done {
+  margin-top: 14rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #16A34A;
+}
+
+.step-note {
+  font-size: 23rpx;
+  line-height: 1.85;
+  color: #6B7280;
+}
+
+.step-note.warn {
+  color: #E4572E;
+}

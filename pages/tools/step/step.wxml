@@ -1,0 +1,41 @@
+<view class="page step-page">
+
+  <view class="card">
+    <view class="sec-title">Zepp 账号登录</view>
+
+    <view class="field">
+      <view class="field-label">账号</view>
+      <input class="input-box" value="{{account}}" placeholder="手机号（+86）或邮箱" placeholder-class="ph"
+        bindinput="onAccount" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">密码</view>
+      <input class="input-box" password value="{{password}}" placeholder="Zepp 账号密码" placeholder-class="ph"
+        bindinput="onPassword" />
+    </view>
+
+    <view class="field">
+      <view class="field-label">步数</view>
+      <input class="input-box" type="number" value="{{stepInput}}" placeholder="固定值，或最小 最大 随机" placeholder-class="ph"
+        bindinput="onStep" />
+    </view>
+
+    <view class="btn-row">
+      <view class="btn btn-primary" bindtap="submit">{{busy ? '提交中…' : '提交步数'}}</view>
+    </view>
+
+    <view class="step-done" wx:if="{{done}}">{{done}}</view>
+    <view class="step-err" wx:if="{{err}}">{{err}}</view>
+  </view>
+
+  <view class="card">
+    <view class="sec-title">使用说明</view>
+    <view class="step-note">· 账号自动识别：含 @ 按邮箱登录，否则按手机号（+86）登录。</view>
+    <view class="step-note">· 步数可填固定值，也可填「最小 最大」（空格分隔）随机取一段，建议 2 万步以内。</view>
+    <view class="step-note">· 首次使用前，请先在 Zepp Life / 小米运动健康里绑定微信、QQ 或支付宝运动。</view>
+    <view class="step-note">· 账号密码仅经云端函数中转，不在本地之外留存；令牌由接口返回。</view>
+    <view class="step-note warn">· 风险：刷步数可能违反运动平台规则，存在被限流或封号风险，后果自负。</view>
+  </view>
+
+</view>

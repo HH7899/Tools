@@ -76,6 +76,16 @@ const SHELF = [
     route: '/pages/tools/movie/movie'
   },
   {
+    id: 'step',
+    name: '刷步数',
+    char: '步',
+    color: '#F59E0B',
+    color2: '#FCD34D',
+    desc: 'Zepp 账号登录 · 虚拟手环上传 · 同步运动步数',
+    keys: '刷步数 步数 运动 微信运动 支付宝运动 zepp 手环 step',
+    route: '/pages/tools/step/step'
+  },
+  {
     id: 'videoFeed',
     name: '短视频',
     char: '播',
