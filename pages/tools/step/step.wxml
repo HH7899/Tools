@@ -21,6 +21,14 @@
         bindinput="onStep" />
     </view>
 
+    <view class="remember-row">
+      <view class="remember-pick" bindtap="toggleRemember">
+        <view class="check {{remember ? 'on' : ''}}">{{remember ? '✓' : ''}}</view>
+        <text class="remember-label">记住账号密码</text>
+      </view>
+      <view class="remember-clear" wx:if="{{remember}}" bindtap="clearRemember">清除已保存</view>
+    </view>
+
     <view class="btn-row">
       <view class="btn btn-primary" bindtap="submit">{{busy ? '提交中…' : '提交步数'}}</view>
     </view>
@@ -50,6 +58,7 @@
     <view class="step-note">· 步数可填固定值，也可填「最小 最大」（空格分隔）随机取一段，建议 2 万步以内。</view>
     <view class="step-note">· 账号密码仅经云端函数中转，不在本地之外留存，令牌由接口返回。</view>
     <view class="step-note warn">· 刷步数可能违反运动平台规则，存在被限流或封号风险，后果自负。</view>
+    <view class="step-note warn">· 本工具仅供学习，运动有益健康，请每天保持运动 1 小时！</view>
   </view>
 
 </view>

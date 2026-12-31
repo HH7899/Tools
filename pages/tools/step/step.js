@@ -8,16 +8,22 @@ Page({
     busy: false,
     err: '',
     done: '',
-    remembered: false
+    remember: false
   },
 
   onLoad() {
-    const remembered = wx.getStorageSync(STEP_KEY) || {}
+    const saved = wx.getStorageSync(STEP_KEY) || {}
     this.setData({
-      account: remembered.account || '',
-      password: remembered.password || '',
-      remembered: !!(remembered.account && remembered.password)
+      account: saved.account || '',
+      password: saved.password || '',
+      remember: !!(saved.account && saved.password)
     })
+  },
+
+  toggleRemember() {
+    const next = !this.data.remember
+    this.setData({ remember: next })
+    if (!next) wx.removeStorageSync(STEP_KEY)
   },
 
   onAccount(e) { this.setData({ account: e.detail.value }) },
@@ -63,7 +69,7 @@ Page({
         const r = (res && res.result) || { ok: false, error: '服务未响应' }
         if (r.ok) {
           self.setData({ done: '已提交 ' + r.steps + ' 步，到微信/支付宝运动里稍等刷新查看', busy: false })
-          self.saveRemember(account, password)
+          if (self.data.remember) self.saveRemember(account, password)
         } else {
           self.setData({ err: r.error || '提交失败', busy: false })
         }
@@ -80,7 +86,7 @@ Page({
 
   clearRemember() {
     wx.removeStorageSync(STEP_KEY)
-    this.setData({ remembered: false })
+    this.setData({ remember: false, account: '', password: '' })
   },
 
   noop() {}

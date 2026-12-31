@@ -1,7 +1,9 @@
 /**
  * 首页工具架
  * --------------------------------------------------------
- * 首页平铺，按模块中文名拼音首字母排序；短视频（videoFeed）不在首页出现：
+ * 首页平铺，按模块中文名拼音字典序排序（list/search 统一按 py 字段排序）。
+ * 新增工具时：在条目里填好 py（中文名全拼、纯小写、无空格），即会自动归位，
+ * 无需手工调整数组顺序。短视频（videoFeed）不在首页出现：
  * 视频去水印页双击「待识别」进入。
  */
 const SHELF = [
@@ -9,6 +11,7 @@ const SHELF = [
     id: 'baimiao',
     name: '白描取字',
     char: '描',
+    py: 'baimiaoquzi',
     color: '#2563EB',
     color2: '#60A5FA',
     desc: '图片转文字 · 拍照选图直接在站内取字',
@@ -19,6 +22,7 @@ const SHELF = [
     id: 'wallpaper',
     name: '壁纸',
     char: '纸',
+    py: 'bizhi',
     color: '#0EA5A4',
     color2: '#5EEAD4',
     desc: '分类精选 · 全屏预览 · 收藏保存',
@@ -29,6 +33,7 @@ const SHELF = [
     id: 'qrcode',
     name: '二维码',
     char: '码',
+    py: 'erweima',
     color: '#16A34A',
     color2: '#86EFAC',
     desc: '文字转码 · 扫一扫 / 相册识别二维码',
@@ -39,6 +44,7 @@ const SHELF = [
     id: 'mailbox',
     name: '临时邮箱',
     char: '邮',
+    py: 'linshiyouxiang',
     color: '#FF7A1A',
     color2: '#FFA45C',
     desc: '24mail / Pro / 云版 · 进入即分配地址 · 验证码直取',
@@ -49,6 +55,7 @@ const SHELF = [
     id: 'videoParse',
     name: '视频去水印',
     char: '水',
+    py: 'shipinqushuiyin',
     color: '#16A34A',
     color2: '#4ADE80',
     desc: '抖音 · 快手 · 小红书 · B站，粘贴链接拿原片',
@@ -56,9 +63,21 @@ const SHELF = [
     route: '/pages/tools/videoParse/videoParse'
   },
   {
+    id: 'step',
+    name: '刷步数',
+    char: '步',
+    py: 'shuabushu',
+    color: '#F59E0B',
+    color2: '#FCD34D',
+    desc: 'Zepp 账号登录 · 虚拟手环上传 · 同步运动步数',
+    keys: '刷步数 步数 运动 微信运动 支付宝运动 zepp 手环 step',
+    route: '/pages/tools/step/step'
+  },
+  {
     id: 'imageEditor',
     name: '图片编辑器',
     char: '图',
+    py: 'tupianbianjiqi',
     color: '#8B5CF6',
     color2: '#C4B5FD',
     desc: '换底色 · 裁剪尺寸 · 压缩体积',
@@ -69,6 +88,7 @@ const SHELF = [
     id: 'dbxys',
     name: '影视搜索',
     char: '影',
+    py: 'yingshisousuo',
     color: '#F43F5E',
     color2: '#FDA4AF',
     desc: '搜片选剧 · 站内直接播放（片源 DBXYS）',
@@ -76,19 +96,10 @@ const SHELF = [
     route: '/pages/tools/movie/movie'
   },
   {
-    id: 'step',
-    name: '刷步数',
-    char: '步',
-    color: '#F59E0B',
-    color2: '#FCD34D',
-    desc: 'Zepp 账号登录 · 虚拟手环上传 · 同步运动步数',
-    keys: '刷步数 步数 运动 微信运动 支付宝运动 zepp 手环 step',
-    route: '/pages/tools/step/step'
-  },
-  {
     id: 'videoFeed',
     name: '短视频',
     char: '播',
+    py: 'duanju',
     color: '#7A5CFF',
     color2: '#A78BFA',
     desc: '自定义接口 · 上下滑切换',
@@ -98,12 +109,17 @@ const SHELF = [
   }
 ]
 
+// 按中文名拼音字典序排序（新增功能填好 py 即可自动归位）
+function byPy(a, b) {
+  return (a.py || a.name).localeCompare(b.py || b.name)
+}
+
 function visible() {
   return SHELF.filter(function (t) { return !t.hidden })
 }
 
 function list() {
-  return visible()
+  return visible().slice().sort(byPy)
 }
 
 function search(kw) {

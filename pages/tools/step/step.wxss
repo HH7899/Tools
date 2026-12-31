@@ -1,7 +1,3 @@
-.step-page {
-  padding-top: 14rpx;
-}
-
 .field {
   margin-bottom: 24rpx;
 }
@@ -28,14 +24,14 @@
 }
 
 .step-err {
-  margin-top: 16rpx;
+  margin-top: 18rpx;
   font-size: 24rpx;
   line-height: 1.7;
   color: #E4572E;
 }
 
 .step-done {
-  margin-top: 16rpx;
+  margin-top: 18rpx;
   font-size: 25rpx;
   line-height: 1.7;
   color: #16A34A;
@@ -87,7 +83,7 @@
   font-size: 24rpx;
   line-height: 1.85;
   color: #6B7280;
-  margin-bottom: 6rpx;
+  margin-bottom: 10rpx;
 }
 
 .step-note:last-child {
@@ -95,5 +91,54 @@
 }
 
 .step-note.warn {
+  color: #E4572E;
+}
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 6rpx 0 0;
+}
+
+.remember-pick {
+  display: flex;
+  align-items: center;
+}
+
+.check {
+  flex-shrink: 0;
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  border: 1rpx solid #C9CFD8;
+  background: #F7F8FB;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22rpx;
+  line-height: 1;
+  color: #FFFFFF;
+  margin-right: 14rpx;
+  box-sizing: border-box;
+}
+
+.check.on {
+  background: linear-gradient(135deg, #FF913C 0%, #FF6B00 100%);
+  border-color: #FF6B00;
+}
+
+.remember-label {
+  font-size: 25rpx;
+  color: #4B5563;
+}
+
+.remember-clear {
+  font-size: 24rpx;
+  color: #8B929E;
+  padding: 6rpx 4rpx;
+}
+
+.remember-clear:active {
   color: #E4572E;
 }

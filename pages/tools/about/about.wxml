@@ -17,7 +17,7 @@
 
   <view class="card">
     <view class="sec-title">隐私说明</view>
-    <view class="about-privacy">不读取手机号、不访问通讯录；粘贴的链接与使用记录仅保存在本机，不上传服务器。</view>
+    <view class="about-privacy">不读取手机号、不访问通讯录；粘贴的链接与使用记录仅保存在本机。「临时邮箱」「视频去水印」「影视搜索」等把链接交云函数转发解析；「刷步数」的账号密码仅经云函数中转提交给运动平台，不在本机之外留存记录。</view>
   </view>
 
 </view>
