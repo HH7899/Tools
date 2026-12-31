@@ -20,10 +20,10 @@ const UA_LIST = [
 ]
 
 const DEVICE_ID_POOL = [
-  'a1b2c3d4-5e6f-7g8h-9i0j-k1l2m3n4o5p6',
+  'a1b2c3d4-5e6f-4789-9a0b-c1d2e3f40506',
   'f7e8d9c0-1b2a-3c4d-5e6f-7a8b9c0d1e2f',
   'c4d5e6f7-8a9b-0c1d-2e3f-4a5b6c7d8e9f',
-  '9a8b7c6d-5e4f-3g2h-1i0j-k9l8m7n6o5p4',
+  '9a8b7c6d-5e4f-4321-8f0a-b9c8d7e6f504',
   'efd38eeb-160d-44e4-9317-6df2145bcb0a',
   'efd38eeb-160d-44e4-9317-6df2145bcb0a'
 ]
